@@ -35,6 +35,7 @@
       color: var(--choco);
       line-height: 1.6;
       overflow-x: hidden;
+      padding-bottom: 84px;
     }
 
     img { max-width: 100%; display: block; }
@@ -55,8 +56,45 @@
       height: 4px;
       width: 0%;
       background: linear-gradient(90deg, var(--gold), var(--wine));
-      z-index: 300;
+      z-index: 320;
       transition: width 0.08s linear;
+    }
+
+    /* Pílula de horário / antecedência no topo */
+    .top-pill-bar {
+      position: relative;
+      z-index: 110;
+      background: linear-gradient(90deg, var(--wine-dark) 0%, var(--wine) 50%, var(--wine-dark) 100%);
+      padding: 8px 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid rgba(244, 208, 138, 0.35);
+    }
+
+    .top-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(244, 208, 138, 0.45);
+      color: #fffaf2;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      flex-shrink: 0;
     }
 
     /* Camada de fundo: brigadeiros na forminha subindo e beijinhos na forminha descendo */
@@ -118,26 +156,19 @@
       will-change: opacity, transform;
     }
 
-    .scroll-reveal.is-visible,
-    .photo-reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .photo-reveal img {
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
+    .scroll-reveal.is-visible, .photo-reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+    .photo-reveal img { transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
     .photo-reveal.is-visible:hover img { transform: scale(1.045); }
 
     @media (prefers-reduced-motion: reduce) {
-      .sweets-bg, .sweet-piece, .scroll-reveal, .photo-reveal, .photo-reveal img {
+      .sweets-bg, .sweet-piece, .scroll-reveal, .photo-reveal, .photo-reveal img, .marquee-track {
         display: none !important;
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
       }
+      .marquee-track { display: flex !important; overflow-x: auto; }
     }
 
     /* Header */
@@ -150,13 +181,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 0;
-      gap: 14px;
-    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 14px; }
 
     .brand {
       display: flex;
@@ -178,16 +203,8 @@
       box-shadow: 0 6px 18px rgba(74, 40, 28, 0.14);
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-weight: 500;
-      font-size: 0.95rem;
-    }
-
+    .nav-links { display: flex; align-items: center; gap: 20px; font-weight: 500; font-size: 0.94rem; }
     .nav-links a:hover { color: var(--wine); }
-
     .nav-right { display: flex; align-items: center; gap: 10px; }
 
     .menu-toggle {
@@ -217,10 +234,10 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 12px 24px;
+      padding: 12px 22px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       cursor: pointer;
       border: none;
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
@@ -229,53 +246,28 @@
     .btn:hover { transform: translateY(-2px); }
 
     .btn-wa-lg {
-      padding: 16px 32px;
-      font-size: 1.08rem;
+      padding: 16px 30px;
+      font-size: 1.06rem;
       background: #1ea952;
       color: #fff;
       box-shadow: 0 12px 26px rgba(30, 169, 82, 0.32);
     }
 
     .btn-wa-lg:hover { background: #178d43; }
+    .btn-primary { background: var(--wine); color: #fff; }
+    .btn-primary:hover { background: var(--wine-dark); }
     .btn-outline { background: #fff; color: var(--choco); border: 1.5px solid var(--border); }
     .btn-outline:hover { border-color: var(--wine); color: var(--wine); }
 
     /* Hero */
     .hero { padding: 52px 0 60px; position: relative; z-index: 2; }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      align-items: center;
-      gap: 42px;
-    }
-
-    .hero-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.1rem, 4vw, 2.8rem);
-      color: var(--wine);
-      margin-bottom: 4px;
-    }
-
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.2rem, 4.4vw, 3.5rem);
-      line-height: 1.14;
-      margin-bottom: 16px;
-    }
-
+    .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; align-items: center; gap: 42px; }
+    .hero-script { font-family: 'Great Vibes', cursive; font-size: clamp(2.1rem, 4vw, 2.8rem); color: var(--wine); margin-bottom: 4px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4.4vw, 3.5rem); line-height: 1.14; margin-bottom: 16px; }
     .hero p { font-size: 1.05rem; color: var(--text-muted); max-width: 520px; margin-bottom: 26px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
     .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; }
-
-    .badge {
-      background: rgba(249, 236, 221, 0.92);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-    }
+    .badge { background: rgba(249, 236, 221, 0.92); border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 500; }
 
     .hero-image-wrap {
       border-radius: 26px;
@@ -284,43 +276,24 @@
       border: 6px solid #fff;
       aspect-ratio: 4 / 3;
       background: var(--bg-soft);
+      cursor: zoom-in;
     }
 
-    .hero-image-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: translate3d(0, var(--parallax-y, 0px), 0);
-    }
+    .hero-image-wrap img { width: 100%; height: 100%; object-fit: cover; transform: translate3d(0, var(--parallax-y, 0px), 0); }
 
     /* Seções */
-    section { padding: 56px 0; position: relative; z-index: 2; }
+    section { padding: 54px 0; position: relative; z-index: 2; }
     .section-header { text-align: center; margin-bottom: 30px; }
     .section-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.2vw, 2.45rem); margin-bottom: 8px; }
     .section-header p { color: var(--text-muted); }
 
     /* Filtros */
     .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 28px; }
-
-    .filter-btn {
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--choco);
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
+    .filter-btn { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--choco); font-weight: 600; font-size: 0.9rem; cursor: pointer; }
     .filter-btn.active, .filter-btn:hover { background: var(--wine); color: #fff; border-color: var(--wine); }
 
     /* Grid Cardápio */
-    .grid-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
+    .grid-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 
     .card {
       position: relative;
@@ -351,36 +324,16 @@
       inset: 0;
       z-index: 4;
       pointer-events: none;
-      background: linear-gradient(
-        115deg,
-        transparent 22%,
-        rgba(255, 248, 224, 0.55) 45%,
-        rgba(244, 208, 138, 0.72) 50%,
-        rgba(255, 248, 224, 0.55) 55%,
-        transparent 78%
-      );
+      background: linear-gradient(115deg, transparent 22%, rgba(255, 248, 224, 0.55) 45%, rgba(244, 208, 138, 0.72) 50%, rgba(255, 248, 224, 0.55) 55%, transparent 78%);
       transform: translateX(-140%);
       animation: flagship-shimmer 4.6s ease-in-out infinite;
     }
 
-    .card.flagship:hover {
-      border-color: var(--wine);
-      box-shadow: 0 22px 52px rgba(106, 36, 52, 0.25), 0 0 28px rgba(244, 208, 138, 0.65);
-    }
+    .card.flagship:hover { border-color: var(--wine); box-shadow: 0 22px 52px rgba(106, 36, 52, 0.25), 0 0 28px rgba(244, 208, 138, 0.65); }
+    .card.flagship:hover::before { animation: flagship-shimmer-hover 0.95s ease forwards; }
 
-    .card.flagship:hover::before {
-      animation: flagship-shimmer-hover 0.95s ease forwards;
-    }
-
-    @keyframes flagship-shimmer {
-      0%, 72% { transform: translateX(-140%); }
-      100% { transform: translateX(140%); }
-    }
-
-    @keyframes flagship-shimmer-hover {
-      0% { transform: translateX(-140%); }
-      100% { transform: translateX(140%); }
-    }
+    @keyframes flagship-shimmer { 0%, 72% { transform: translateX(-140%); } 100% { transform: translateX(140%); } }
+    @keyframes flagship-shimmer-hover { 0% { transform: translateX(-140%); } 100% { transform: translateX(140%); } }
 
     .flagship-tag {
       position: absolute;
@@ -399,15 +352,8 @@
       box-shadow: 0 8px 20px rgba(79, 24, 37, 0.28);
     }
 
-    .card-media {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: var(--bg-soft);
-    }
-
+    .card-media { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-soft); cursor: zoom-in; }
     .card:not(.flagship) .card-media { aspect-ratio: 4 / 3; }
-
     .card-img { width: 100%; height: 100%; object-fit: cover; }
 
     .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
@@ -419,17 +365,33 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-top: 8px;
       padding-top: 12px;
       border-top: 1px solid var(--bg-soft);
     }
 
-    .price { font-weight: 700; font-size: 0.95rem; color: var(--wine); }
+    .price { font-weight: 700; font-size: 0.93rem; color: var(--wine); }
+
+    .card-actions { display: flex; gap: 8px; align-items: center; }
+
+    .btn-add {
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      background: var(--wine);
+      color: #fff;
+      border-radius: 999px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-add:hover { background: var(--wine-dark); }
 
     .btn-sm {
-      padding: 10px 18px;
-      font-size: 0.88rem;
+      padding: 9px 15px;
+      font-size: 0.85rem;
       background: #1ea952;
       color: #fff;
       border-radius: 999px;
@@ -440,11 +402,53 @@
 
     .btn-sm:hover { background: #178d43; }
 
-    .card.flagship .btn-sm {
-      padding: 12px 24px;
-      font-size: 0.96rem;
-      box-shadow: 0 8px 20px rgba(30, 169, 82, 0.32);
+    /* Calculadora Rápida de Festa */
+    .calc-box {
+      background: rgba(255, 255, 255, 0.98);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
     }
+
+    .calc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px 0 24px;
+    }
+
+    .guest-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--choco);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .guest-btn.active { background: var(--wine); color: #fff; border-color: var(--wine); }
+
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .calc-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .calc-item strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--wine-dark); }
+    .calc-item span { font-size: 0.88rem; color: var(--text-muted); }
 
     /* Banner Como Encomendar */
     .order-banner {
@@ -459,25 +463,8 @@
     .order-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.3rem); margin-bottom: 10px; }
     .order-banner p { color: rgba(255, 255, 255, 0.9); max-width: 620px; margin: 0 auto 26px; }
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 880px; margin: 0 auto 30px; }
-
-    .step {
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 16px;
-      padding: 20px 16px;
-    }
-
-    .step-num {
-      display: inline-block;
-      width: 32px;
-      height: 32px;
-      line-height: 32px;
-      border-radius: 50%;
-      background: var(--gold);
-      color: var(--choco);
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
+    .step { background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 16px; padding: 20px 16px; }
+    .step-num { display: inline-block; width: 32px; height: 32px; line-height: 32px; border-radius: 50%; background: var(--gold); color: var(--choco); font-weight: 700; margin-bottom: 10px; }
 
     /* Redes Sociais */
     .social-box {
@@ -495,47 +482,131 @@
 
     .social-info h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.65rem, 3vw, 2.15rem); margin-bottom: 6px; }
     .social-info p { color: var(--text-muted); max-width: 580px; }
-
-    .btn-ig {
-      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-      color: #fff;
-      padding: 15px 28px;
-      font-size: 1rem;
-      box-shadow: 0 10px 24px rgba(131, 58, 180, 0.25);
-    }
+    .btn-ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: #fff; padding: 15px 28px; font-size: 1rem; box-shadow: 0 10px 24px rgba(131, 58, 180, 0.25); }
 
     /* Sobre */
     .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: center; }
-
-    .about-logo-card {
-      background: rgba(249, 236, 221, 0.95);
-      border: 2px dashed var(--gold);
-      border-radius: 28px;
-      padding: 34px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .about-logo-card img {
-      width: 320px;
-      height: 320px;
-      max-width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      object-fit: cover;
-      box-shadow: var(--shadow);
-    }
-
+    .about-logo-card { background: rgba(249, 236, 221, 0.95); border: 2px dashed var(--gold); border-radius: 28px; padding: 34px; display: flex; justify-content: center; align-items: center; cursor: zoom-in; }
+    .about-logo-card img { width: 320px; height: 320px; max-width: 100%; aspect-ratio: 1 / 1; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow); }
     .about-text h2 { font-family: 'Playfair Display', serif; font-size: 2.1rem; margin-bottom: 14px; }
     .about-text p { color: var(--text-muted); margin-bottom: 14px; }
 
-    /* Depoimentos */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .quote-card { background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
-    .stars { color: var(--gold); margin-bottom: 10px; font-size: 0.95rem; }
-    .quote-card p { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 14px; }
-    .quote-author { font-weight: 700; font-size: 0.9rem; color: var(--choco); }
+    /* Carrossel infinito de Depoimentos do Instagram */
+    .reviews-section { overflow: hidden; }
+    .marquee-wrapper { position: relative; width: 100%; overflow: hidden; padding: 10px 0 18px; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%); }
+    .marquee-track { display: flex; gap: 20px; width: max-content; animation: comments-scroll 38s linear infinite; will-change: transform; }
+    .marquee-wrapper:hover .marquee-track, .marquee-wrapper:active .marquee-track { animation-play-state: paused; }
+    @keyframes comments-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-50% - 10px)); } }
+
+    .ig-comment-card {
+      width: 315px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .ig-comment-card:hover { transform: translateY(-4px); border-color: rgba(200, 48, 118, 0.45); box-shadow: 0 16px 34px rgba(131, 58, 180, 0.14); }
+    .ig-badge { display: inline-flex; align-items: center; gap: 6px; width: fit-content; font-size: 0.75rem; font-weight: 700; color: #a0266c; background: linear-gradient(135deg, rgba(131, 58, 180, 0.1), rgba(253, 29, 29, 0.1)); border: 1px solid rgba(200, 48, 118, 0.22); padding: 4px 10px; border-radius: 999px; }
+    .ig-badge svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .ig-comment-text { color: var(--choco); font-size: 0.96rem; line-height: 1.5; font-style: italic; }
+    .ig-comment-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--bg-soft); }
+    .quote-author { font-weight: 700; font-size: 0.9rem; color: var(--wine-dark); }
+    .stars { color: var(--gold); font-size: 0.86rem; letter-spacing: 1px; }
+    .ig-cta-link { font-size: 0.78rem; font-weight: 700; color: #a0266c; display: inline-flex; align-items: center; gap: 4px; }
+
+    /* FAQ com Roseia */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .roseia-faq-card {
+      background: linear-gradient(160deg, #fffdf9 0%, #f9ecdd 100%);
+      border: 2px solid rgba(244, 208, 138, 0.75);
+      border-radius: 26px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(201, 154, 98, 0.28);
+      position: sticky;
+      top: 112px;
+    }
+
+    .roseia-avatar-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      margin: 0 auto 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      filter: drop-shadow(0 0 18px rgba(244, 208, 138, 0.88));
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .roseia-avatar-btn:hover {
+      transform: translateY(-4px) scale(1.04);
+      filter: drop-shadow(0 0 26px rgba(244, 208, 138, 1));
+    }
+
+    .roseia-avatar-btn img {
+      width: 146px;
+      height: 146px;
+      object-fit: contain;
+    }
+
+    .roseia-faq-card h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--wine-dark); margin-bottom: 6px; }
+    .roseia-faq-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .faq-item {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--choco);
+      cursor: pointer;
+    }
+
+    .faq-question span:last-child { color: var(--wine); font-size: 1.25rem; transition: transform 0.25s ease; }
+    .faq-item.open .faq-question span:last-child { transform: rotate(45deg); }
+
+    .faq-answer {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      border-top: 1px dashed var(--border);
+      padding-top: 14px;
+    }
+
+    .faq-item.open .faq-answer { display: block; }
 
     /* Footer */
     footer { background: var(--choco); color: #f6ebe0; padding: 36px 0 24px; margin-top: 24px; position: relative; z-index: 2; }
@@ -544,27 +615,42 @@
     .footer-links a:hover { color: var(--gold); }
     .copyright { text-align: center; font-size: 0.84rem; color: rgba(246, 235, 224, 0.72); padding-top: 18px; }
 
-    /* Botão WhatsApp flutuante */
-    .wa-float {
+    /* Barra fixa inferior da Sacola / WhatsApp */
+    .cart-bar {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
-      background: #1ea952;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 150;
+      background: rgba(74, 40, 28, 0.96);
+      backdrop-filter: blur(10px);
       color: #fff;
-      padding: 16px 26px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      box-shadow: 0 12px 28px rgba(30, 169, 82, 0.42);
-      z-index: 99;
-      border: none;
-      cursor: pointer;
+      border-top: 2px solid var(--gold);
+      padding: 12px 4%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .wa-float:hover { transform: scale(1.04); background: #178d43; }
+    .cart-summary strong { color: var(--gold-bright); font-size: 1rem; }
+    .cart-summary span { display: block; font-size: 0.82rem; color: rgba(255, 255, 255, 0.85); }
 
-    /* Modal */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(34, 15, 11, 0.62); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 200; }
+    .cart-bar-actions { display: flex; gap: 10px; align-items: center; }
+
+    /* Gaveta da Sacola */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(34, 15, 11, 0.62); display: none; justify-content: flex-end; z-index: 220; }
+    .drawer-backdrop.open { display: flex; }
+    .drawer { width: min(420px, 100%); height: 100%; background: var(--bg-cream); padding: 24px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .drawer-head h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; }
+    .cart-items { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .cart-row { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-soft); font-weight: 700; cursor: pointer; }
+
+    /* Modal / Lightbox */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(34, 15, 11, 0.68); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 250; }
     .modal-backdrop.open { display: flex; }
     .modal { width: min(460px, 100%); background: #fff; border-radius: 22px; padding: 26px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25); }
     .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.45rem; margin-bottom: 6px; }
@@ -574,13 +660,20 @@
     .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); font-family: inherit; font-size: 0.93rem; background: var(--bg-cream); color: var(--choco); }
     .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
 
+    .lightbox-box { position: relative; max-width: min(880px, 95vw); width: 100%; text-align: center; }
+    .lightbox-box img { max-height: 80vh; margin: 0 auto; border-radius: 18px; border: 4px solid #fff; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+    .lightbox-caption { color: #fff; margin-top: 12px; font-weight: 600; }
+    .lightbox-controls { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+
     @media (max-width: 980px) {
-      .hero-grid, .about-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-grid, .about-grid, .faq-layout { grid-template-columns: 1fr; text-align: center; }
+      .roseia-faq-card { position: static; }
+      .faq-question { text-align: left; }
       .hero p { margin-left: auto; margin-right: auto; }
       .hero-actions, .hero-badges { justify-content: center; }
       .social-box { justify-content: center; text-align: center; }
-      .grid-cards { grid-template-columns: repeat(2, 1fr); }
-      .grid-3, .steps { grid-template-columns: 1fr; }
+      .grid-cards, .calc-results { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr; }
       .nav-links, .nav-right .btn { display: none; }
       .menu-toggle { display: inline-flex; }
       .brand img { width: 62px; height: 62px; }
@@ -588,9 +681,13 @@
     }
 
     @media (max-width: 640px) {
-      .grid-cards { grid-template-columns: 1fr; }
+      .grid-cards, .calc-results { grid-template-columns: 1fr; }
       .card.flagship { grid-column: span 1; }
       .footer-grid { flex-direction: column; text-align: center; }
+      .ig-comment-card { width: 275px; }
+      .top-pill { font-size: 0.76rem; }
+      .cart-bar { flex-direction: column; align-items: stretch; text-align: center; }
+      .cart-bar-actions { justify-content: center; }
     }
   </style>
 </head>
@@ -598,6 +695,14 @@
 
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="sweets-bg" id="sweetsBg" aria-hidden="true"></div>
+
+  <!-- Pílula de horário / antecedência -->
+  <div class="top-pill-bar" role="status" aria-label="Aviso de horário e antecedência">
+    <span class="top-pill">
+      <span class="pill-dot" aria-hidden="true"></span>
+      Encomendas de bolos com 48h de antecedência • Geladinhos gourmet a pronta entrega
+    </span>
+  </div>
 
   <header>
     <div class="container nav">
@@ -609,14 +714,14 @@
       <nav class="nav-links">
         <a href="#inicio">Início</a>
         <a href="#cardapio">Cardápio</a>
-        <a href="#encomendas">Encomendas</a>
-        <a href="#redes">Redes Sociais</a>
-        <a href="#sobre">Sobre Nós</a>
+        <a href="#calculadora">Calculadora</a>
+        <a href="#redes">Instagram</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
       <div class="nav-right">
-        <button type="button" class="btn btn-wa-lg js-open-order" data-item="Geladinhos Gourmet (Carro-Chefe)">
-          WhatsApp
+        <button type="button" class="btn btn-wa-lg js-open-drawer">
+          Sacola (<span class="js-cart-count">0</span>)
         </button>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
       </div>
@@ -625,11 +730,11 @@
     <div class="mobile-menu" id="mobileMenu">
       <a href="#inicio">Início</a>
       <a href="#cardapio">Cardápio</a>
-      <a href="#encomendas">Encomendas</a>
-      <a href="#redes">Redes Sociais</a>
-      <a href="#sobre">Sobre Nós</a>
-      <button type="button" class="btn btn-wa-lg js-open-order" data-item="Geladinhos Gourmet (Carro-Chefe)">
-        Pedir no WhatsApp
+      <a href="#calculadora">Calculadora</a>
+      <a href="#redes">Instagram</a>
+      <a href="#faq">FAQ</a>
+      <button type="button" class="btn btn-wa-lg js-open-drawer">
+        Abrir Sacola (<span class="js-cart-count">0</span>)
       </button>
     </div>
   </header>
@@ -657,7 +762,7 @@
         </div>
       </div>
 
-      <div class="hero-image-wrap photo-reveal" id="heroPhotoWrap">
+      <div class="hero-image-wrap photo-reveal js-lightbox" data-caption="Destaques da Rose Cakes" id="heroPhotoWrap">
         <img
           id="heroPhoto"
           src="assets/bolos.1.jpg"
@@ -673,7 +778,7 @@
     <div class="container">
       <div class="section-header scroll-reveal">
         <h2>Nossos Sucessos</h2>
-        <p>Fotos reais em <code>assets/bolos.1</code>, <code>bolos.2</code>, <code>bolos.3</code>, <code>bolos.4</code> e <code>bolos.5</code></p>
+        <p>Clique nas fotos para ampliar • Adicione na sacola ou peça direto no WhatsApp</p>
       </div>
 
       <div class="filters scroll-reveal" role="tablist" aria-label="Filtrar cardápio">
@@ -685,107 +790,141 @@
       </div>
 
       <div class="grid-cards">
-        <!-- CARRO-CHEFE: GELADINHOS GOURMET -->
         <article class="card flagship scroll-reveal" data-category="geladinhos" style="--stagger: 0ms;">
           <span class="flagship-tag">★ Carro-Chefe da Casa</span>
-          <div class="card-media photo-reveal" style="--stagger: 40ms;">
-            <img
-              class="card-img"
-              src="assets/bolos.1.jpg"
-              alt="Geladinhos Gourmet — bolos.1"
-              data-asset-base="assets/bolos.1"
-              data-fallback-src="https://images.unsplash.com/photo-1501443762994-82bd47bb89a7?auto=format&fit=crop&w=1000&q=80"
-            />
+          <div class="card-media photo-reveal js-lightbox" data-caption="Geladinhos Gourmet — Rose Cakes" style="--stagger: 40ms;">
+            <img class="card-img" src="assets/bolos.1.jpg" alt="Geladinhos Gourmet" data-asset-base="assets/bolos.1" data-fallback-src="https://images.unsplash.com/photo-1501443762994-82bd47bb89a7?auto=format&fit=crop&w=1000&q=80" />
           </div>
           <div class="card-body">
             <h3>Geladinhos Gourmet</h3>
-            <p>Cremosos, intensos e feitos com recheios artesanais (brigadeiro, ninho com nutella, morango e especiais). O queridinho de quem pede uma vez e volta sempre.</p>
+            <p>Cremosos, intensos e feitos com recheios artesanais (brigadeiro, ninho com nutella, morango e especiais).</p>
             <div class="card-footer">
-              <span class="price">Carro-chefe • Sabores variados</span>
-              <button type="button" class="btn-sm js-open-order" data-item="Geladinhos Gourmet (Carro-Chefe)">Pedir Geladinhos</button>
+              <span class="price">R$ 8,00 / un.</span>
+              <div class="card-actions">
+                <button type="button" class="btn-add js-add-cart" data-id="geladinhos" data-name="Geladinhos Gourmet" data-price="8">
+                  + Sacola
+                </button>
+                <button type="button" class="btn-sm js-open-order" data-item="Geladinhos Gourmet (Carro-Chefe)">WhatsApp</button>
+              </div>
             </div>
           </div>
         </article>
 
         <article class="card scroll-reveal" data-category="bolos" style="--stagger: 90ms;">
-          <div class="card-media photo-reveal" style="--stagger: 120ms;">
-            <img
-              class="card-img"
-              src="assets/bolos.2.jpg"
-              alt="Bolos Festivos — bolos.2"
-              data-asset-base="assets/bolos.2"
-              data-fallback-src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80"
-            />
+          <div class="card-media photo-reveal js-lightbox" data-caption="Bolos Festivos — Rose Cakes" style="--stagger: 120ms;">
+            <img class="card-img" src="assets/bolos.2.jpg" alt="Bolos Festivos" data-asset-base="assets/bolos.2" data-fallback-src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80" />
           </div>
           <div class="card-body">
             <h3>Bolos Festivos</h3>
             <p>Massas fofinhas com recheios artesanais e decoração personalizada para sua comemoração.</p>
             <div class="card-footer">
               <span class="price">A partir de R$ 95</span>
-              <button type="button" class="btn-sm js-open-order" data-item="Bolos Festivos">WhatsApp</button>
+              <div class="card-actions">
+                <button type="button" class="btn-add js-add-cart" data-id="bolos" data-name="Bolos Festivos" data-price="95">
+                  + Sacola
+                </button>
+                <button type="button" class="btn-sm js-open-order" data-item="Bolos Festivos">WhatsApp</button>
+              </div>
             </div>
           </div>
         </article>
 
         <article class="card scroll-reveal" data-category="docinhos" style="--stagger: 160ms;">
-          <div class="card-media photo-reveal" style="--stagger: 180ms;">
-            <img
-              class="card-img"
-              src="assets/bolos.3.jpg"
-              alt="Doces Gourmet — bolos.3"
-              data-asset-base="assets/bolos.3"
-              data-fallback-src="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=700&q=80"
-            />
+          <div class="card-media photo-reveal js-lightbox" data-caption="Doces Gourmet — Rose Cakes" style="--stagger: 180ms;">
+            <img class="card-img" src="assets/bolos.3.jpg" alt="Doces Gourmet" data-asset-base="assets/bolos.3" data-fallback-src="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=700&q=80" />
           </div>
           <div class="card-body">
             <h3>Doces Gourmet</h3>
             <p>Brigadeiros e beijinhos cremosos em forminhas especiais, em caixas ou cento.</p>
             <div class="card-footer">
               <span class="price">A partir de R$ 45</span>
-              <button type="button" class="btn-sm js-open-order" data-item="Doces Gourmet">WhatsApp</button>
+              <div class="card-actions">
+                <button type="button" class="btn-add js-add-cart" data-id="docinhos" data-name="Doces Gourmet" data-price="45">
+                  + Sacola
+                </button>
+                <button type="button" class="btn-sm js-open-order" data-item="Doces Gourmet">WhatsApp</button>
+              </div>
             </div>
           </div>
         </article>
 
         <article class="card scroll-reveal" data-category="pronta-entrega" style="--stagger: 220ms;">
-          <div class="card-media photo-reveal" style="--stagger: 240ms;">
-            <img
-              class="card-img"
-              src="assets/bolos.4.jpg"
-              alt="Bolos de Pote e Fatias — bolos.4"
-              data-asset-base="assets/bolos.4"
-              data-fallback-src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=700&q=80"
-            />
+          <div class="card-media photo-reveal js-lightbox" data-caption="Bolos de Pote & Fatias — Rose Cakes" style="--stagger: 240ms;">
+            <img class="card-img" src="assets/bolos.4.jpg" alt="Bolos de Pote e Fatias" data-asset-base="assets/bolos.4" data-fallback-src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=700&q=80" />
           </div>
           <div class="card-body">
             <h3>Bolos de Pote &amp; Fatias</h3>
             <p>Camadas generosas de recheio para adoçar a sua tarde ou presentear.</p>
             <div class="card-footer">
-              <span class="price">A partir de R$ 16</span>
-              <button type="button" class="btn-sm js-open-order" data-item="Bolos de Pote & Fatias">WhatsApp</button>
+              <span class="price">R$ 16,00 / un.</span>
+              <div class="card-actions">
+                <button type="button" class="btn-add js-add-cart" data-id="fatias" data-name="Bolos de Pote & Fatias" data-price="16">
+                  + Sacola
+                </button>
+                <button type="button" class="btn-sm js-open-order" data-item="Bolos de Pote & Fatias">WhatsApp</button>
+              </div>
             </div>
           </div>
         </article>
 
         <article class="card scroll-reveal" data-category="pronta-entrega" style="--stagger: 280ms;">
-          <div class="card-media photo-reveal" style="--stagger: 300ms;">
-            <img
-              class="card-img"
-              src="assets/bolos.5.jpg"
-              alt="Brownies e Cookies — bolos.5"
-              data-asset-base="assets/bolos.5"
-              data-fallback-src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80"
-            />
+          <div class="card-media photo-reveal js-lightbox" data-caption="Brownies & Cookies — Rose Cakes" style="--stagger: 300ms;">
+            <img class="card-img" src="assets/bolos.5.jpg" alt="Brownies e Cookies" data-asset-base="assets/bolos.5" data-fallback-src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80" />
           </div>
           <div class="card-body">
             <h3>Brownies &amp; Cookies</h3>
             <p>Casquinha crocante por fora e interior úmido com chocolate de verdade.</p>
             <div class="card-footer">
-              <span class="price">A partir de R$ 12</span>
-              <button type="button" class="btn-sm js-open-order" data-item="Brownies & Cookies">WhatsApp</button>
+              <span class="price">R$ 12,00 / un.</span>
+              <div class="card-actions">
+                <button type="button" class="btn-add js-add-cart" data-id="brownies" data-name="Brownies & Cookies" data-price="12">
+                  + Sacola
+                </button>
+                <button type="button" class="btn-sm js-open-order" data-item="Brownies & Cookies">WhatsApp</button>
+              </div>
             </div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULADORA RÁPIDA DE FESTA -->
+  <section id="calculadora">
+    <div class="container">
+      <div class="calc-box scroll-reveal">
+        <div class="section-header" style="margin-bottom: 10px;">
+          <h2>Calculadora Rápida de Festa</h2>
+          <p>Escolha o número de convidados e veja uma sugestão de combo da Rose Cakes</p>
+        </div>
+
+        <div class="calc-controls" role="group" aria-label="Quantidade de convidados">
+          <button type="button" class="guest-btn active" data-guests="15">15 pessoas</button>
+          <button type="button" class="guest-btn" data-guests="25">25 pessoas</button>
+          <button type="button" class="guest-btn" data-guests="40">40 pessoas</button>
+          <button type="button" class="guest-btn" data-guests="60">60 pessoas</button>
+        </div>
+
+        <div class="calc-results">
+          <div class="calc-item">
+            <strong id="calcCake">~1,5 kg</strong>
+            <span>Bolo Festivo sugerido</span>
+          </div>
+          <div class="calc-item">
+            <strong id="calcSweets">60 docinhos</strong>
+            <span>Brigadeiros &amp; beijinhos</span>
+          </div>
+          <div class="calc-item">
+            <strong id="calcGeladinhos">15 un.</strong>
+            <span>Geladinhos Gourmet (carro-chefe)</span>
+          </div>
+        </div>
+
+        <div style="text-align: center;">
+          <button type="button" class="btn btn-wa-lg" id="addComboBtn">
+            Adicionar Combo da Festa na Sacola
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -794,8 +933,7 @@
     <div class="container">
       <div class="order-banner scroll-reveal">
         <h2>Como Encomendar</h2>
-        <p>Fazer sua encomenda é simples! Escolha no cardápio, fale conosco no WhatsApp e combine a retirada ou entrega.</p>
-
+        <p>Fazer sua encomenda é simples! Monte sua sacola ou chame no WhatsApp para combinar retirada ou entrega.</p>
         <div class="steps">
           <div class="step scroll-reveal" style="--stagger: 0ms;">
             <div class="step-num">1</div>
@@ -805,7 +943,7 @@
           <div class="step scroll-reveal" style="--stagger: 120ms;">
             <div class="step-num">2</div>
             <h3>Combine a Data</h3>
-            <span>Chame no WhatsApp para confirmar sabores e entrega.</span>
+            <span>Confirme sabores e disponibilidade no WhatsApp.</span>
           </div>
           <div class="step scroll-reveal" style="--stagger: 240ms;">
             <div class="step-num">3</div>
@@ -813,7 +951,6 @@
             <span>Receba fresquinho para deixar seu dia ainda mais doce.</span>
           </div>
         </div>
-
         <button type="button" class="btn btn-wa-lg js-open-order" data-item="Encomenda rápida">
           Chamar no WhatsApp Agora
         </button>
@@ -826,17 +963,9 @@
       <div class="social-box scroll-reveal">
         <div class="social-info">
           <h2>Redes Sociais — @rosecakes.oficial</h2>
-          <p>
-            Acompanhe sabores do dia de geladinhos gourmet, bastidores, encomendas personalizadas e novidades da Rose Cakes.
-          </p>
+          <p>Acompanhe sabores do dia de geladinhos gourmet, bastidores, encomendas personalizadas e novidades da Rose Cakes.</p>
         </div>
-
-        <a
-          href="https://www.instagram.com/rosecakes.oficial?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw=="
-          class="btn btn-ig"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href="https://www.instagram.com/rosecakes.oficial?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==" class="btn btn-ig" target="_blank" rel="noopener noreferrer">
           Abrir Instagram da Rose Cakes
         </a>
       </div>
@@ -845,7 +974,7 @@
 
   <section id="sobre">
     <div class="container about-grid">
-      <div class="about-logo-card photo-reveal">
+      <div class="about-logo-card photo-reveal js-lightbox" data-caption="Logomarca Rose Cakes">
         <img src="assets/logo rose_cakes.jpg" alt="Rose Cakes" data-fallback-src="logo rose_cakes.jpg" />
       </div>
 
@@ -855,12 +984,7 @@
           Nascemos com um propósito simples: transformar ingredientes selecionados em memórias afetivas. Nossos geladinhos gourmet lideram o cardápio, ao lado de bolos e doces feitos com cuidado em cada detalhe.
         </p>
         <div class="hero-actions" style="margin-top: 20px; margin-bottom: 0;">
-          <a
-            href="https://www.instagram.com/rosecakes.oficial?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw=="
-            class="btn btn-outline"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href="https://www.instagram.com/rosecakes.oficial?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
             Seguir no Instagram
           </a>
           <button type="button" class="btn btn-wa-lg js-open-order" data-item="Atendimento Rose Cakes">
@@ -871,31 +995,80 @@
     </div>
   </section>
 
-  <section id="depoimentos">
+  <!-- COMENTÁRIOS REAIS DO INSTAGRAM -->
+  <section id="depoimentos" class="reviews-section">
     <div class="container">
       <div class="section-header scroll-reveal">
         <h2>Quem Prova, Recomenda</h2>
-        <p>Avaliações de clientes que já adoçaram suas comemorações</p>
+        <p>Comentários reais do Instagram <strong>@rosecakes.oficial</strong> — clique em qualquer card para abrir o perfil</p>
+      </div>
+    </div>
+    <div class="marquee-wrapper" aria-label="Comentários reais do Instagram em rolagem contínua">
+      <div class="marquee-track" id="igMarqueeTrack"></div>
+    </div>
+  </section>
+
+  <!-- FAQ COM ROSEIA -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <h2>Perguntas Frequentes</h2>
+        <p>Tire suas dúvidas rápidas com a Roseia antes de fechar o pedido</p>
       </div>
 
-      <div class="grid-3">
-        <article class="quote-card scroll-reveal" style="--stagger: 0ms;">
-          <div class="stars">★★★★★</div>
-          <p>"Os geladinhos gourmet são viciantes — super cremosos e com recheio de verdade."</p>
-          <div class="quote-author">Camila S.</div>
-        </article>
+      <div class="faq-layout">
+        <aside class="roseia-faq-card scroll-reveal">
+          <button type="button" class="roseia-avatar-btn js-open-order" data-item="Dúvida com a Roseia — Rose Cakes" aria-label="Falar com a Roseia no WhatsApp">
+            <img src="assets/roseia.png" alt="Roseia — Assistente Rose Cakes" data-fallback-src="roseia.png" />
+          </button>
+          <h3>Roseia • Assistente</h3>
+          <p>"Ainda ficou com dúvida sobre sabores, entrega ou tamanho de bolo? Posso te ajudar no WhatsApp!"</p>
+          <button type="button" class="btn btn-wa-lg js-open-order" data-item="Dúvida com a Roseia — Rose Cakes">
+            Perguntar à Roseia
+          </button>
+        </aside>
 
-        <article class="quote-card scroll-reveal" style="--stagger: 110ms;">
-          <div class="stars">★★★★★</div>
-          <p>"Os brigadeiros e beijinhos não são enjoativos e o atendimento pelo WhatsApp foi muito rápido."</p>
-          <div class="quote-author">Rafael M.</div>
-        </article>
+        <div class="faq-list scroll-reveal" style="--stagger: 120ms;">
+          <div class="faq-item open">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>Os geladinhos gourmet ficam a pronta entrega?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Sim! Eles são o nosso carro-chefe e costumamos ter opções geladinhas a pronta entrega ou por encomenda de caixa.
+            </div>
+          </div>
 
-        <article class="quote-card scroll-reveal" style="--stagger: 220ms;">
-          <div class="stars">★★★★★</div>
-          <p>"Peço geladinhos e bolo de pote toda semana. Sempre fresquinhos e bem embalados."</p>
-          <div class="quote-author">Juliana P.</div>
-        </article>
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Com quanto tempo de antecedência devo encomendar bolos?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Recomendamos pelo menos 48 horas de antecedência para garantir massa fresquinha, recheio e decoração personalizada.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Vocês fazem entrega ou retirada?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Trabalhamos com retirada combinada e entrega sob consulta de taxa conforme o bairro em Lauro de Freitas e região.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Quais formas de pagamento são aceitas?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Pix, dinheiro e demais opções combinadas diretamente no WhatsApp no fechamento da encomenda.
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -907,37 +1080,75 @@
           <strong style="font-family: 'Playfair Display', serif; font-size: 1.3rem;">Rose Cakes</strong>
           <p style="font-size: 0.88rem; opacity: 0.85;">Seu dia ainda mais doce • <span id="cityLabel">Lauro de Freitas e região</span></p>
         </div>
-
         <div class="footer-links">
           <a href="#inicio">Início</a>
           <a href="#cardapio">Cardápio</a>
-          <a href="#encomendas">Encomendas</a>
-          <a href="#redes">Instagram</a>
+          <a href="#calculadora">Calculadora</a>
+          <a href="#faq">FAQ</a>
           <a href="#" class="js-open-order" data-item="Contato pelo rodapé">WhatsApp</a>
         </div>
       </div>
-
       <div class="copyright">
         © <span id="year"></span> Rose Cakes. Todos os direitos reservados.
       </div>
     </div>
   </footer>
 
-  <button type="button" class="wa-float js-open-order" data-item="Geladinhos Gourmet (Carro-Chefe)">
-    WhatsApp
-  </button>
+  <!-- Barra fixa inferior da Sacola -->
+  <div class="cart-bar" role="region" aria-label="Resumo da sacola">
+    <div class="cart-summary">
+      <strong>Sacola Rose Cakes: <span class="js-cart-count">0</span> item(ns)</strong>
+      <span id="cartSubtotalText">Estimativa: R$ 0,00</span>
+    </div>
+    <div class="cart-bar-actions">
+      <button type="button" class="btn btn-outline js-open-drawer">Ver Sacola</button>
+      <button type="button" class="btn btn-wa-lg" id="sendCartWhatsappBtn">Enviar no WhatsApp</button>
+    </div>
+  </div>
 
+  <!-- Gaveta da Sacola -->
+  <div class="drawer-backdrop" id="cartDrawer" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="Sua sacola de encomendas">
+      <div class="drawer-head">
+        <h3>Sua Sacola</h3>
+        <button type="button" class="btn btn-outline" id="closeDrawer">Fechar</button>
+      </div>
+      <div class="cart-items" id="cartItemsList"></div>
+      <div class="field">
+        <label for="drawerName">Seu nome</label>
+        <input type="text" id="drawerName" placeholder="Ex.: Ana" />
+      </div>
+      <div class="field">
+        <label for="drawerNotes">Sabores / entrega</label>
+        <textarea id="drawerNotes" rows="2" placeholder="Ex.: geladinhos de ninho e brigadeiro..."></textarea>
+      </div>
+      <button type="button" class="btn btn-wa-lg" id="drawerSendBtn">Finalizar Pedido no WhatsApp</button>
+    </aside>
+  </div>
+
+  <!-- Lightbox da Galeria -->
+  <div class="modal-backdrop" id="lightboxModal" aria-hidden="true">
+    <div class="lightbox-box">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <div class="lightbox-controls">
+        <button type="button" class="btn btn-outline" id="lbPrev">← Anterior</button>
+        <button type="button" class="btn btn-primary" id="lbClose">Fechar</button>
+        <button type="button" class="btn btn-outline" id="lbNext">Próxima →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pedido Rápido -->
   <div class="modal-backdrop" id="orderModal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <h3 id="modalTitle">Montar Pedido — Rose Cakes</h3>
       <p>Preencha os detalhes para abrir o WhatsApp com sua mensagem pronta.</p>
-
       <form id="orderForm">
         <div class="field">
           <label for="customerName">Seu nome</label>
           <input type="text" id="customerName" placeholder="Ex.: Mariana" required />
         </div>
-
         <div class="field">
           <label for="orderItem">Produto desejado</label>
           <select id="orderItem">
@@ -946,20 +1157,17 @@
             <option value="Doces Gourmet">Doces Gourmet</option>
             <option value="Bolos de Pote & Fatias">Bolos de Pote &amp; Fatias</option>
             <option value="Brownies & Cookies">Brownies &amp; Cookies</option>
-            <option value="Encomenda personalizada">Encomenda personalizada</option>
+            <option value="Dúvida com a Roseia — Rose Cakes">Dúvida com a Roseia — Rose Cakes</option>
           </select>
         </div>
-
         <div class="field">
           <label for="orderDate">Data desejada (opcional)</label>
           <input type="date" id="orderDate" />
         </div>
-
         <div class="field">
           <label for="orderNotes">Sabores ou observações</label>
           <textarea id="orderNotes" rows="3" placeholder="Ex.: 10 geladinhos gourmet, retirada no local..."></textarea>
         </div>
-
         <div class="modal-actions">
           <button type="button" class="btn btn-outline" id="closeModal">Cancelar</button>
           <button type="submit" class="btn btn-wa-lg">Enviar no WhatsApp</button>
@@ -971,50 +1179,59 @@
   <script>
     const WHATSAPP_NUMERO = "5571999999999";
     const CIDADE_REGIAO = "Lauro de Freitas e região";
+    const INSTAGRAM_URL = "https://www.instagram.com/rosecakes.oficial?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==";
 
     document.getElementById("year").textContent = new Date().getFullYear();
     document.getElementById("cityLabel").textContent = CIDADE_REGIAO;
 
-    // Brigadeiros na forminha (subindo) e beijinhos na forminha (descendo)
+    // Comentários reais do Instagram clicáveis
+    (function renderIgComments() {
+      const track = document.getElementById("igMarqueeTrack");
+      if (!track) return;
+      const comments = [
+        { author: "Ivan J.", text: "o melhor da regiao, o perigo é ficar viciado porque é bom demais!" },
+        { author: "Rosalia B.", text: "esse bolo ficou lindo" },
+        { author: "Ticiane C.", text: "😍😍😍 eita, já vou encomendar o meu" },
+        { author: "Leilinha C.", text: "que delicia!!😍😍" },
+        { author: "Heviling", text: "que tudooooooo!!" },
+        { author: "Jadson L.", text: "ficou top!🔥🔥" },
+        { author: "adoceiodia", text: "uaauuu❤️❤️" },
+        { author: "Tcharle", text: "top!!" }
+      ];
+      const igIconSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`;
+      const buildCard = (c) => `
+        <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" class="ig-comment-card">
+          <div>
+            <span class="ig-badge">${igIconSVG} Comentário no Instagram</span>
+            <p class="ig-comment-text" style="margin-top: 12px;">"${c.text}"</p>
+          </div>
+          <div>
+            <div class="ig-comment-footer">
+              <span class="quote-author">${c.author}</span>
+              <span class="stars">★★★★★</span>
+            </div>
+            <span class="ig-cta-link" style="margin-top: 8px;">Ver no Instagram →</span>
+          </div>
+        </a>`;
+      const html = comments.map(buildCard).join("");
+      track.innerHTML = html + html;
+    })();
+
+    // Brigadeiros e beijinhos na forminha animados
     (function populateSweetsBg() {
       const container = document.getElementById("sweetsBg");
       if (!container || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      const brigadeiroCupSVG = `
-        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20 56 L28 84 H68 L76 56 Z" fill="#6a2434" stroke="#4f1825" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M30 56 L35 84 M40 56 L42 84 M48 56 V84 M56 56 L54 84 M66 56 L61 84" stroke="#c99a62" stroke-width="2" opacity="0.75"/>
-          <circle cx="48" cy="44" r="24" fill="#4a281c"/>
-          <circle cx="38" cy="34" r="7" fill="#6d3d2c" opacity="0.5"/>
-          <rect x="29" y="30" width="10" height="3.6" rx="1.8" transform="rotate(-24 29 30)" fill="#241009"/>
-          <rect x="54" y="31" width="10" height="3.6" rx="1.8" transform="rotate(28 54 31)" fill="#241009"/>
-          <rect x="33" y="47" width="10" height="3.6" rx="1.8" transform="rotate(16 33 47)" fill="#241009"/>
-          <rect x="55" y="45" width="10" height="3.6" rx="1.8" transform="rotate(-30 55 45)" fill="#241009"/>
-          <circle cx="39" cy="29" r="3" fill="#fff7ed" opacity="0.55"/>
-        </svg>`;
-
-      const beijinhoCupSVG = `
-        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20 56 L28 84 H68 L76 56 Z" fill="#f3dfc4" stroke="#c99a62" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M30 56 L35 84 M40 56 L42 84 M48 56 V84 M56 56 L54 84 M66 56 L61 84" stroke="#b3844d" stroke-width="2" opacity="0.65"/>
-          <circle cx="48" cy="44" r="23.5" fill="#fffaf2" stroke="#e4cbb0" stroke-width="2"/>
-          <circle cx="48" cy="18" r="5" fill="#4a281c"/>
-          <circle cx="36" cy="42" r="2.2" fill="#d5b690"/>
-          <circle cx="60" cy="40" r="2.4" fill="#d5b690"/>
-          <circle cx="48" cy="54" r="2.2" fill="#d5b690"/>
-          <circle cx="39" cy="31" r="3" fill="#ffffff" opacity="0.9"/>
-        </svg>`;
-
+      const brigadeiroCupSVG = `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 56 L28 84 H68 L76 56 Z" fill="#6a2434" stroke="#4f1825" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 56 L35 84 M40 56 L42 84 M48 56 V84 M56 56 L54 84 M66 56 L61 84" stroke="#c99a62" stroke-width="2" opacity="0.75"/><circle cx="48" cy="44" r="24" fill="#4a281c"/><circle cx="38" cy="34" r="7" fill="#6d3d2c" opacity="0.5"/><rect x="29" y="30" width="10" height="3.6" rx="1.8" transform="rotate(-24 29 30)" fill="#241009"/><rect x="54" y="31" width="10" height="3.6" rx="1.8" transform="rotate(28 54 31)" fill="#241009"/><rect x="33" y="47" width="10" height="3.6" rx="1.8" transform="rotate(16 33 47)" fill="#241009"/><rect x="55" y="45" width="10" height="3.6" rx="1.8" transform="rotate(-30 55 45)" fill="#241009"/><circle cx="39" cy="29" r="3" fill="#fff7ed" opacity="0.55"/></svg>`;
+      const beijinhoCupSVG = `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 56 L28 84 H68 L76 56 Z" fill="#f3dfc4" stroke="#c99a62" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 56 L35 84 M40 56 L42 84 M48 56 V84 M56 56 L54 84 M66 56 L61 84" stroke="#b3844d" stroke-width="2" opacity="0.65"/><circle cx="48" cy="44" r="23.5" fill="#fffaf2" stroke="#e4cbb0" stroke-width="2"/><circle cx="48" cy="18" r="5" fill="#4a281c"/><circle cx="36" cy="42" r="2.2" fill="#d5b690"/><circle cx="60" cy="40" r="2.4" fill="#d5b690"/><circle cx="48" cy="54" r="2.2" fill="#d5b690"/><circle cx="39" cy="31" r="3" fill="#ffffff" opacity="0.9"/></svg>`;
       const pieces = [
-        { type: "brigadeiro", left: "3%",  size: 56, duration: 22, delay: -3,  drift: 24,  opacity: 0.34 },
-        { type: "beijinho",   left: "12%", size: 52, duration: 24, delay: -9,  drift: -22, opacity: 0.34 },
-        { type: "brigadeiro", left: "24%", size: 60, duration: 27, delay: -15, drift: 26,  opacity: 0.28 },
-        { type: "beijinho",   left: "48%", size: 54, duration: 25, delay: -6,  drift: 20,  opacity: 0.27 },
+        { type: "brigadeiro", left: "3%", size: 56, duration: 22, delay: -3, drift: 24, opacity: 0.34 },
+        { type: "beijinho", left: "12%", size: 52, duration: 24, delay: -9, drift: -22, opacity: 0.34 },
+        { type: "brigadeiro", left: "24%", size: 60, duration: 27, delay: -15, drift: 26, opacity: 0.28 },
+        { type: "beijinho", left: "48%", size: 54, duration: 25, delay: -6, drift: 20, opacity: 0.27 },
         { type: "brigadeiro", left: "74%", size: 56, duration: 23, delay: -12, drift: -24, opacity: 0.30 },
-        { type: "beijinho",   left: "85%", size: 52, duration: 26, delay: -4,  drift: 22,  opacity: 0.32 },
+        { type: "beijinho", left: "85%", size: 52, duration: 26, delay: -4, drift: 22, opacity: 0.32 },
         { type: "brigadeiro", left: "93%", size: 58, duration: 24, delay: -18, drift: -20, opacity: 0.33 }
       ];
-
       pieces.forEach((p) => {
         const el = document.createElement("div");
         el.className = `sweet-piece ${p.type}`;
@@ -1029,81 +1246,54 @@
       });
     })();
 
-    // Progresso de rolagem + parallax
+    // Progresso + parallax
     const scrollProgress = document.getElementById("scrollProgress");
     const heroPhoto = document.getElementById("heroPhoto");
     let ticking = false;
-
     function onScrollUpdate() {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
       scrollProgress.style.width = `${pct}%`;
-
       if (heroPhoto && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const offset = Math.min(34, window.scrollY * 0.08);
-        heroPhoto.style.setProperty("--parallax-y", `${offset}px`);
+        heroPhoto.style.setProperty("--parallax-y", `${Math.min(34, window.scrollY * 0.08)}px`);
       }
       ticking = false;
     }
-
-    window.addEventListener("scroll", () => {
-      if (!ticking) {
-        window.requestAnimationFrame(onScrollUpdate);
-        ticking = true;
-      }
-    }, { passive: true });
+    window.addEventListener("scroll", () => { if (!ticking) { window.requestAnimationFrame(onScrollUpdate); ticking = true; } }, { passive: true });
     onScrollUpdate();
 
-    // Fallback automático de imagens
+    // Fallback de imagens
     document.querySelectorAll("img[data-fallback-src]").forEach((img) => {
       const base = img.dataset.assetBase;
       const exts = base ? [".jpg", ".jpeg", ".png", ".webp"] : [];
       let extIndex = 0;
-      let triedRootFallback = false;
-
+      let triedRoot = false;
       img.addEventListener("error", () => {
         if (base && extIndex < exts.length) {
-          const nextSrc = base + exts[extIndex++];
-          if (nextSrc !== img.getAttribute("src")) {
-            img.src = nextSrc;
-            return;
-          }
+          const next = base + exts[extIndex++];
+          if (next !== img.getAttribute("src")) { img.src = next; return; }
         }
-        if (!triedRootFallback && img.dataset.fallbackSrc) {
-          triedRootFallback = true;
-          img.src = img.dataset.fallbackSrc;
-        }
+        if (!triedRoot && img.dataset.fallbackSrc) { triedRoot = true; img.src = img.dataset.fallbackSrc; }
       });
     });
 
-    // Revelação na rolagem
+    // Revelação
     const revealEls = document.querySelectorAll(".scroll-reveal, .photo-reveal");
     if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-      revealEls.forEach((el) => observer.observe(el));
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      revealEls.forEach((el) => obs.observe(el));
     } else {
       revealEls.forEach((el) => el.classList.add("is-visible"));
     }
 
-    // Menu mobile
+    // Menu mobile + filtros
     const menuToggle = document.getElementById("menuToggle");
     const mobileMenu = document.getElementById("mobileMenu");
     menuToggle.addEventListener("click", () => mobileMenu.classList.toggle("open"));
-    mobileMenu.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => mobileMenu.classList.remove("open"));
-    });
+    mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => mobileMenu.classList.remove("open")));
 
-    // Filtro
     const filterButtons = document.querySelectorAll(".filter-btn");
     const cards = document.querySelectorAll(".card");
     filterButtons.forEach((btn) => {
@@ -1114,20 +1304,157 @@
         cards.forEach((card) => {
           const match = filter === "all" || card.dataset.category === filter;
           card.classList.toggle("hidden", !match);
-          if (match) {
-            card.classList.add("is-visible");
-            card.querySelectorAll(".photo-reveal").forEach((p) => p.classList.add("is-visible"));
-          }
+          if (match) { card.classList.add("is-visible"); card.querySelectorAll(".photo-reveal").forEach((p) => p.classList.add("is-visible")); }
         });
       });
     });
 
-    // Modal WhatsApp
+    // Sacola / Carrinho
+    let cart = [];
+    const drawer = document.getElementById("cartDrawer");
+    const cartItemsList = document.getElementById("cartItemsList");
+    const cartSubtotalText = document.getElementById("cartSubtotalText");
+
+    function addToCart(id, name, price, qty = 1) {
+      const found = cart.find((i) => i.id === id);
+      if (found) found.qty += qty;
+      else cart.push({ id, name, price: Number(price), qty });
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+      const subtotal = cart.reduce((acc, i) => acc + i.qty * i.price, 0);
+      document.querySelectorAll(".js-cart-count").forEach((el) => (el.textContent = totalItems));
+      cartSubtotalText.textContent = `Estimativa: R$ ${subtotal.toFixed(2).replace(".", ",")}`;
+
+      if (!cart.length) {
+        cartItemsList.innerHTML = `<p style="color: var(--text-muted); font-size: 0.92rem;">Sua sacola está vazia. Clique em <strong>+ Sacola</strong> nos produtos ou use a calculadora de festa.</p>`;
+        return;
+      }
+
+      cartItemsList.innerHTML = cart.map((item, idx) => `
+        <div class="cart-row">
+          <div>
+            <strong>${item.name}</strong>
+            <div style="font-size: 0.84rem; color: var(--text-muted);">R$ ${(item.price * item.qty).toFixed(2).replace(".", ",")}</div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+        </div>`).join("");
+    }
+
+    window.changeQty = (idx, delta) => {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    };
+
+    document.querySelectorAll(".js-add-cart").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        addToCart(btn.dataset.id, btn.dataset.name, btn.dataset.price, 1);
+        drawer.classList.add("open");
+      });
+    });
+
+    document.querySelectorAll(".js-open-drawer").forEach((btn) => {
+      btn.addEventListener("click", () => { mobileMenu.classList.remove("open"); drawer.classList.add("open"); });
+    });
+    document.getElementById("closeDrawer").addEventListener("click", () => drawer.classList.remove("open"));
+    drawer.addEventListener("click", (e) => { if (e.target === drawer) drawer.classList.remove("open"); });
+
+    function sendCartToWhatsapp() {
+      if (!cart.length) { modal.classList.add("open"); return; }
+      const name = document.getElementById("drawerName").value.trim();
+      const notes = document.getElementById("drawerNotes").value.trim();
+      const subtotal = cart.reduce((acc, i) => acc + i.qty * i.price, 0);
+      const lines = [
+        "Olá! Vim pelo site da Rose Cakes e montei esta sacola:",
+        ...(name ? [`Nome: ${name}`] : []),
+        ...cart.map((i) => `• ${i.qty}x ${i.name} (R$ ${(i.qty * i.price).toFixed(2).replace(".", ",")})`),
+        `Estimativa total: R$ ${subtotal.toFixed(2).replace(".", ",")}`,
+        ...(notes ? [`Observações: ${notes}`] : [])
+      ];
+      window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
+    }
+
+    document.getElementById("sendCartWhatsappBtn").addEventListener("click", sendCartToWhatsapp);
+    document.getElementById("drawerSendBtn").addEventListener("click", sendCartToWhatsapp);
+    renderCart();
+
+    // Calculadora de Festa
+    let currentGuests = 15;
+    const calcMap = {
+      15: { cake: "~1,5 kg", sweets: "60 docinhos", geladinhos: "15 un.", gelQty: 15, sweetQty: 1 },
+      25: { cake: "~2,5 kg", sweets: "100 docinhos", geladinhos: "25 un.", gelQty: 25, sweetQty: 2 },
+      40: { cake: "~4,0 kg", sweets: "160 docinhos", geladinhos: "40 un.", gelQty: 40, sweetQty: 3 },
+      60: { cake: "~6,0 kg", sweets: "240 docinhos", geladinhos: "60 un.", gelQty: 60, sweetQty: 5 }
+    };
+
+    document.querySelectorAll(".guest-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".guest-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentGuests = Number(btn.dataset.guests);
+        const cfg = calcMap[currentGuests];
+        document.getElementById("calcCake").textContent = cfg.cake;
+        document.getElementById("calcSweets").textContent = cfg.sweets;
+        document.getElementById("calcGeladinhos").textContent = cfg.geladinhos;
+      });
+    });
+
+    document.getElementById("addComboBtn").addEventListener("click", () => {
+      const cfg = calcMap[currentGuests];
+      addToCart("bolos", "Bolos Festivos", 95, 1);
+      addToCart("docinhos", "Doces Gourmet", 45, cfg.sweetQty);
+      addToCart("geladinhos", "Geladinhos Gourmet", 8, cfg.gelQty);
+      drawer.classList.add("open");
+    });
+
+    // Lightbox da Galeria
+    const lbTriggers = Array.from(document.querySelectorAll(".js-lightbox"));
+    const lbModal = document.getElementById("lightboxModal");
+    const lbImg = document.getElementById("lightboxImg");
+    const lbCaption = document.getElementById("lightboxCaption");
+    let lbIndex = 0;
+
+    function openLightbox(idx) {
+      lbIndex = (idx + lbTriggers.length) % lbTriggers.length;
+      const el = lbTriggers[lbIndex];
+      const img = el.querySelector("img");
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      lbCaption.textContent = el.dataset.caption || img.alt;
+      lbModal.classList.add("open");
+    }
+
+    lbTriggers.forEach((el, idx) => el.addEventListener("click", () => openLightbox(idx)));
+    document.getElementById("lbPrev").addEventListener("click", () => openLightbox(lbIndex - 1));
+    document.getElementById("lbNext").addEventListener("click", () => openLightbox(lbIndex + 1));
+    document.getElementById("lbClose").addEventListener("click", () => lbModal.classList.remove("open"));
+    lbModal.addEventListener("click", (e) => { if (e.target === lbModal) lbModal.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => {
+      if (!lbModal.classList.contains("open")) return;
+      if (e.key === "Escape") lbModal.classList.remove("open");
+      if (e.key === "ArrowLeft") openLightbox(lbIndex - 1);
+      if (e.key === "ArrowRight") openLightbox(lbIndex + 1);
+    });
+
+    // FAQ sanfona
+    document.querySelectorAll(".faq-question").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const open = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(open));
+      });
+    });
+
+    // Modal Pedido Rápido
     const modal = document.getElementById("orderModal");
     const orderSelect = document.getElementById("orderItem");
-    const closeModalBtn = document.getElementById("closeModal");
-    const orderForm = document.getElementById("orderForm");
-
     document.querySelectorAll(".js-open-order").forEach((btn) => {
       btn.addEventListener("click", () => {
         const chosen = btn.dataset.item;
@@ -1135,25 +1462,17 @@
         orderSelect.value = exists ? chosen : "Geladinhos Gourmet (Carro-Chefe)";
         mobileMenu.classList.remove("open");
         modal.classList.add("open");
-        modal.setAttribute("aria-hidden", "false");
       });
     });
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
-    function closeModal() {
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
-    }
-
-    closeModalBtn.addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-
-    orderForm.addEventListener("submit", (e) => {
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("customerName").value.trim();
       const item = orderSelect.value;
       const date = document.getElementById("orderDate").value;
       const notes = document.getElementById("orderNotes").value.trim();
-
       const lines = [
         "Olá! Vim pelo site da Rose Cakes.",
         `Nome: ${name}`,
@@ -1161,10 +1480,8 @@
         date ? `Data desejada: ${date}` : null,
         notes ? `Observações: ${notes}` : null
       ].filter(Boolean);
-
-      const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(lines.join("\n"))}`;
-      window.open(url, "_blank", "noopener");
-      closeModal();
+      window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
+      modal.classList.remove("open");
     });
   </script>
 </body>
