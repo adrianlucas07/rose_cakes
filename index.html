@@ -42,17 +42,94 @@
     .container {
       width: min(1160px, 92%);
       margin: 0 auto;
+      position: relative;
+      z-index: 2;
     }
 
-    /* Animações de entrada nas fotos */
-    .photo-reveal {
+    /* Barra de progresso da rolagem */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--wine));
+      z-index: 300;
+      transition: width 0.08s linear;
+    }
+
+    /* Camada de fundo: mini brigadeiros subindo e beijinhos descendo */
+    .sweets-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .sweet-piece {
+      position: absolute;
+      width: var(--size, 34px);
+      height: var(--size, 34px);
+      opacity: var(--opacity, 0.22);
+      will-change: transform;
+      filter: drop-shadow(0 4px 10px rgba(74, 40, 28, 0.14));
+    }
+
+    .sweet-piece.brigadeiro {
+      bottom: -80px;
+      animation: brigadeiro-rise var(--duration, 18s) linear var(--delay, 0s) infinite;
+    }
+
+    .sweet-piece.beijinho {
+      top: -80px;
+      animation: beijinho-fall var(--duration, 20s) linear var(--delay, 0s) infinite;
+    }
+
+    @keyframes brigadeiro-rise {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.92);
+      }
+      50% {
+        transform: translate3d(var(--drift, 24px), -55vh, 0) rotate(185deg) scale(1.04);
+      }
+      100% {
+        transform: translate3d(calc(var(--drift, 24px) * -0.5), -118vh, 0) rotate(360deg) scale(0.95);
+      }
+    }
+
+    @keyframes beijinho-fall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.94);
+      }
+      50% {
+        transform: translate3d(calc(var(--drift, 24px) * -1), 55vh, 0) rotate(-185deg) scale(1.05);
+      }
+      100% {
+        transform: translate3d(calc(var(--drift, 24px) * 0.4), 118vh, 0) rotate(-360deg) scale(0.94);
+      }
+    }
+
+    /* Animações de entrada na rolagem */
+    .scroll-reveal {
       opacity: 0;
-      transform: translateY(26px) scale(0.96);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(28px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--stagger, 0ms);
       will-change: opacity, transform;
     }
 
+    .photo-reveal {
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      transition: opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--stagger, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .scroll-reveal.is-visible,
     .photo-reveal.is-visible {
       opacity: 1;
       transform: translateY(0) scale(1);
@@ -63,15 +140,20 @@
     }
 
     .photo-reveal.is-visible:hover img {
-      transform: scale(1.04);
+      transform: scale(1.045);
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .sweets-bg,
+      .sweet-piece,
+      .scroll-reveal,
       .photo-reveal,
       .photo-reveal img {
-        opacity: 1;
-        transform: none;
-        transition: none;
+        display: none !important;
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
       }
     }
 
@@ -80,7 +162,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(253, 247, 239, 0.95);
+      background: rgba(253, 247, 239, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -175,9 +257,7 @@
       box-shadow: 0 12px 26px rgba(30, 169, 82, 0.32);
     }
 
-    .btn-wa-lg:hover {
-      background: #178d43;
-    }
+    .btn-wa-lg:hover { background: #178d43; }
 
     .btn-primary {
       background: var(--wine);
@@ -195,11 +275,12 @@
 
     .btn-outline:hover { border-color: var(--wine); color: var(--wine); }
 
-    .btn-light { background: #fff; color: var(--wine); }
-    .btn-light:hover { background: var(--bg-soft); }
-
     /* Hero */
-    .hero { padding: 52px 0 60px; }
+    .hero {
+      padding: 52px 0 60px;
+      position: relative;
+      z-index: 2;
+    }
 
     .hero-grid {
       display: grid;
@@ -243,7 +324,7 @@
     }
 
     .badge {
-      background: var(--bg-soft);
+      background: rgba(249, 236, 221, 0.92);
       border: 1px solid var(--border);
       padding: 7px 14px;
       border-radius: 999px;
@@ -264,10 +345,15 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transform: translate3d(0, var(--parallax-y, 0px), 0);
     }
 
     /* Seções */
-    section { padding: 56px 0; }
+    section {
+      padding: 56px 0;
+      position: relative;
+      z-index: 2;
+    }
 
     .section-header {
       text-align: center;
@@ -317,7 +403,7 @@
     }
 
     .card {
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.96);
       border-radius: var(--radius);
       overflow: hidden;
       border: 1px solid var(--border);
@@ -440,7 +526,7 @@
 
     /* Bloco Redes Sociais */
     .social-box {
-      background: var(--bg-soft);
+      background: rgba(249, 236, 221, 0.96);
       border: 1.5px solid var(--border);
       border-radius: 26px;
       padding: 38px 28px;
@@ -480,7 +566,7 @@
     }
 
     .about-logo-card {
-      background: var(--bg-soft);
+      background: rgba(249, 236, 221, 0.95);
       border: 2px dashed var(--gold);
       border-radius: 28px;
       padding: 34px;
@@ -515,7 +601,7 @@
     }
 
     .quote-card {
-      background: #fff;
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
@@ -532,6 +618,8 @@
       color: #f6ebe0;
       padding: 36px 0 24px;
       margin-top: 24px;
+      position: relative;
+      z-index: 2;
     }
 
     .footer-grid {
@@ -646,6 +734,11 @@
 </head>
 <body>
 
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Mini brigadeiros subindo e mini beijinhos descendo -->
+  <div class="sweets-bg" id="sweetsBg" aria-hidden="true"></div>
+
   <header>
     <div class="container nav">
       <a href="#inicio" class="brand">
@@ -683,7 +776,7 @@
 
   <main id="inicio" class="hero">
     <div class="container hero-grid">
-      <div>
+      <div class="scroll-reveal">
         <div class="hero-script">Seu dia ainda mais doce</div>
         <h1>Bolos Artesanais &amp; Doces Feitos com Amor</h1>
         <p>
@@ -704,8 +797,9 @@
         </div>
       </div>
 
-      <div class="hero-image-wrap photo-reveal">
+      <div class="hero-image-wrap photo-reveal" id="heroPhotoWrap">
         <img
+          id="heroPhoto"
           src="assets/bolos.1.jpg"
           alt="Bolo artesanal da Rose Cakes"
           data-asset-base="assets/bolos.1"
@@ -717,12 +811,12 @@
 
   <section id="cardapio">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header scroll-reveal">
         <h2>Nossos Sucessos</h2>
         <p>Fotos reais dos nossos produtos em <code>assets/bolos.1</code>, <code>bolos.2</code>, <code>bolos.3</code> e <code>bolos.4</code></p>
       </div>
 
-      <div class="filters" role="tablist" aria-label="Filtrar cardápio">
+      <div class="filters scroll-reveal" role="tablist" aria-label="Filtrar cardápio">
         <button type="button" class="filter-btn active" data-filter="all">Todos</button>
         <button type="button" class="filter-btn" data-filter="bolos">Bolos</button>
         <button type="button" class="filter-btn" data-filter="docinhos">Docinhos</button>
@@ -730,8 +824,8 @@
       </div>
 
       <div class="grid-4">
-        <article class="card" data-category="bolos">
-          <div class="card-media photo-reveal">
+        <article class="card scroll-reveal" data-category="bolos" style="--stagger: 0ms;">
+          <div class="card-media photo-reveal" style="--stagger: 40ms;">
             <img
               class="card-img"
               src="assets/bolos.1.jpg"
@@ -750,8 +844,8 @@
           </div>
         </article>
 
-        <article class="card" data-category="docinhos">
-          <div class="card-media photo-reveal">
+        <article class="card scroll-reveal" data-category="docinhos" style="--stagger: 90ms;">
+          <div class="card-media photo-reveal" style="--stagger: 120ms;">
             <img
               class="card-img"
               src="assets/bolos.2.jpg"
@@ -770,8 +864,8 @@
           </div>
         </article>
 
-        <article class="card" data-category="pronta-entrega">
-          <div class="card-media photo-reveal">
+        <article class="card scroll-reveal" data-category="pronta-entrega" style="--stagger: 180ms;">
+          <div class="card-media photo-reveal" style="--stagger: 200ms;">
             <img
               class="card-img"
               src="assets/bolos.3.jpg"
@@ -790,8 +884,8 @@
           </div>
         </article>
 
-        <article class="card" data-category="pronta-entrega">
-          <div class="card-media photo-reveal">
+        <article class="card scroll-reveal" data-category="pronta-entrega" style="--stagger: 270ms;">
+          <div class="card-media photo-reveal" style="--stagger: 280ms;">
             <img
               class="card-img"
               src="assets/bolos.4.jpg"
@@ -815,22 +909,22 @@
 
   <section id="encomendas">
     <div class="container">
-      <div class="order-banner">
+      <div class="order-banner scroll-reveal">
         <h2>Como Encomendar</h2>
         <p>Fazer sua encomenda é simples! Escolha no cardápio, fale conosco no WhatsApp e combine a retirada ou entrega.</p>
 
         <div class="steps">
-          <div class="step">
+          <div class="step scroll-reveal" style="--stagger: 0ms;">
             <div class="step-num">1</div>
             <h3>Escolha o Doce</h3>
             <span>Selecione seus bolos, fatias ou docinhos favoritos.</span>
           </div>
-          <div class="step">
+          <div class="step scroll-reveal" style="--stagger: 120ms;">
             <div class="step-num">2</div>
             <h3>Combine a Data</h3>
             <span>Chame no WhatsApp para confirmar disponibilidade e sabor.</span>
           </div>
-          <div class="step">
+          <div class="step scroll-reveal" style="--stagger: 240ms;">
             <div class="step-num">3</div>
             <h3>Aproveite!</h3>
             <span>Retire ou receba fresquinho para deixar seu dia ainda mais doce.</span>
@@ -846,7 +940,7 @@
 
   <section id="redes">
     <div class="container">
-      <div class="social-box">
+      <div class="social-box scroll-reveal">
         <div class="social-info">
           <h2>Redes Sociais — @rosecakes.oficial</h2>
           <p>
@@ -876,7 +970,7 @@
         />
       </div>
 
-      <div class="about-text">
+      <div class="about-text scroll-reveal" style="--stagger: 120ms;">
         <h2>Sobre a Rose Cakes</h2>
         <p>
           Nascemos com um propósito simples: transformar ingredientes selecionados em memórias afetivas. Cada bolo, fatia e docinho é preparado de forma artesanal, com cuidado em cada detalhe.
@@ -903,25 +997,25 @@
 
   <section id="depoimentos">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header scroll-reveal">
         <h2>Quem Prova, Recomenda</h2>
         <p>Avaliações de clientes que já adoçaram suas comemorações</p>
       </div>
 
       <div class="grid-3">
-        <article class="quote-card">
+        <article class="quote-card scroll-reveal" style="--stagger: 0ms;">
           <div class="stars">★★★★★</div>
           <p>"O bolo chegou super molhadinho e lindo na mesa. Todo mundo pediu o contato da Rose Cakes."</p>
           <div class="quote-author">Camila S.</div>
         </article>
 
-        <article class="quote-card">
+        <article class="quote-card scroll-reveal" style="--stagger: 110ms;">
           <div class="stars">★★★★★</div>
           <p>"Os docinhos gourmet não são enjoativos e o atendimento pelo WhatsApp foi muito rápido."</p>
           <div class="quote-author">Rafael M.</div>
         </article>
 
-        <article class="quote-card">
+        <article class="quote-card scroll-reveal" style="--stagger: 220ms;">
           <div class="stars">★★★★★</div>
           <p>"Peço brownie e bolo de pote toda semana. Sempre fresquinhos e bem embalados."</p>
           <div class="quote-author">Juliana P.</div>
@@ -1006,6 +1100,87 @@
     document.getElementById("year").textContent = new Date().getFullYear();
     document.getElementById("cityLabel").textContent = CIDADE_REGIAO;
 
+    // Gera mini brigadeiros (subindo) e mini beijinhos (descendo) no fundo
+    (function populateSweetsBg() {
+      const container = document.getElementById("sweetsBg");
+      if (!container || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const brigadeiroSVG = `
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="34" r="24" fill="#4a281c"/>
+          <circle cx="24" cy="24" r="7" fill="#6a3a28" opacity="0.55"/>
+          <rect x="16" y="18" width="9" height="3.2" rx="1.5" transform="rotate(-25 16 18)" fill="#2b140d"/>
+          <rect x="37" y="19" width="9" height="3.2" rx="1.5" transform="rotate(32 37 19)" fill="#2b140d"/>
+          <rect x="14" y="34" width="9" height="3.2" rx="1.5" transform="rotate(14 14 34)" fill="#2b140d"/>
+          <rect x="40" y="33" width="9" height="3.2" rx="1.5" transform="rotate(-35 40 33)" fill="#2b140d"/>
+          <rect x="25" y="45" width="9" height="3.2" rx="1.5" transform="rotate(20 25 45)" fill="#2b140d"/>
+          <rect x="36" y="44" width="8" height="3.2" rx="1.5" transform="rotate(-18 36 44)" fill="#2b140d"/>
+          <circle cx="25" cy="22" r="2.6" fill="#fff7ed" opacity="0.45"/>
+        </svg>`;
+
+      const beijinhoSVG = `
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="36" r="23" fill="#fffaf2" stroke="#ead6bc" stroke-width="2"/>
+          <circle cx="23" cy="26" r="6.5" fill="#ffffff" opacity="0.8"/>
+          <circle cx="32" cy="14" r="4.2" fill="#4a281c"/>
+          <circle cx="20" cy="36" r="2" fill="#d9be9c"/>
+          <circle cx="43" cy="34" r="2.2" fill="#d9be9c"/>
+          <circle cx="31" cy="48" r="2" fill="#d9be9c"/>
+          <circle cx="25" cy="24" r="2.4" fill="#ffffff" opacity="0.9"/>
+        </svg>`;
+
+      const pieces = [
+        { type: "brigadeiro", left: "4%",  size: 32, duration: 19, delay: -2,  drift: 28,  opacity: 0.22 },
+        { type: "beijinho",   left: "11%", size: 30, duration: 22, delay: -7,  drift: -24, opacity: 0.24 },
+        { type: "brigadeiro", left: "21%", size: 42, duration: 25, delay: -14, drift: 32,  opacity: 0.16 },
+        { type: "beijinho",   left: "30%", size: 28, duration: 18, delay: -4,  drift: 22,  opacity: 0.20 },
+        { type: "brigadeiro", left: "43%", size: 34, duration: 23, delay: -11, drift: -30, opacity: 0.18 },
+        { type: "beijinho",   left: "56%", size: 40, duration: 26, delay: -16, drift: 26,  opacity: 0.17 },
+        { type: "brigadeiro", left: "68%", size: 30, duration: 17, delay: -6,  drift: -22, opacity: 0.22 },
+        { type: "beijinho",   left: "78%", size: 36, duration: 21, delay: -12, drift: 30,  opacity: 0.21 },
+        { type: "brigadeiro", left: "87%", size: 38, duration: 24, delay: -9,  drift: -28, opacity: 0.19 },
+        { type: "beijinho",   left: "94%", size: 30, duration: 19, delay: -3,  drift: -20, opacity: 0.23 }
+      ];
+
+      pieces.forEach((p) => {
+        const el = document.createElement("div");
+        el.className = `sweet-piece ${p.type}`;
+        el.style.left = p.left;
+        el.style.setProperty("--size", `${p.size}px`);
+        el.style.setProperty("--duration", `${p.duration}s`);
+        el.style.setProperty("--delay", `${p.delay}s`);
+        el.style.setProperty("--drift", `${p.drift}px`);
+        el.style.setProperty("--opacity", p.opacity);
+        el.innerHTML = p.type === "brigadeiro" ? brigadeiroSVG : beijinhoSVG;
+        container.appendChild(el);
+      });
+    })();
+
+    // Progresso de rolagem + parallax suave na foto do Hero
+    const scrollProgress = document.getElementById("scrollProgress");
+    const heroPhoto = document.getElementById("heroPhoto");
+    let ticking = false;
+
+    function onScrollUpdate() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      scrollProgress.style.width = `${pct}%`;
+
+      if (heroPhoto && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const offset = Math.min(34, window.scrollY * 0.08);
+        heroPhoto.style.setProperty("--parallax-y", `${offset}px`);
+      }
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        window.requestAnimationFrame(onScrollUpdate);
+        ticking = true;
+      }
+    }, { passive: true });
+    onScrollUpdate();
+
     // Fallback automático para fotos em assets/bolos.1 (.jpg, .jpeg, .png, .webp)
     document.querySelectorAll("img[data-fallback-src]").forEach((img) => {
       const base = img.dataset.assetBase;
@@ -1028,8 +1203,8 @@
       });
     });
 
-    // Animação de entrada nas fotos ao rolar
-    const revealEls = document.querySelectorAll(".photo-reveal");
+    // Animações de entrada ao rolar
+    const revealEls = document.querySelectorAll(".scroll-reveal, .photo-reveal");
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
         (entries) => {
@@ -1040,7 +1215,7 @@
             }
           });
         },
-        { threshold: 0.14 }
+        { threshold: 0.12 }
       );
       revealEls.forEach((el) => observer.observe(el));
     } else {
@@ -1066,6 +1241,10 @@
         cards.forEach((card) => {
           const match = filter === "all" || card.dataset.category === filter;
           card.classList.toggle("hidden", !match);
+          if (match) {
+            card.classList.add("is-visible");
+            card.querySelectorAll(".photo-reveal").forEach((p) => p.classList.add("is-visible"));
+          }
         });
       });
     });
