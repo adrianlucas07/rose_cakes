@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>R &amp; R Cakes — Seu dia ainda mais doce</title>
-  <meta name="description" content="Bolos artesanais, fatias, docinhos gourmet e brownies feitos com amor pela R & R Cakes." />
+  <title>Rose Cakes — Seu dia ainda mais doce</title>
+  <meta name="description" content="Bolos artesanais, fatias, docinhos gourmet e brownies feitos com amor pela Rose Cakes." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,12 +44,43 @@
       margin: 0 auto;
     }
 
+    /* Animações de entrada nas fotos */
+    .photo-reveal {
+      opacity: 0;
+      transform: translateY(26px) scale(0.96);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .photo-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .photo-reveal img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-reveal.is-visible:hover img {
+      transform: scale(1.04);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .photo-reveal,
+      .photo-reveal img {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
     /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(253, 247, 239, 0.94);
+      background: rgba(253, 247, 239, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -65,28 +96,29 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       font-family: 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 1.3rem;
+      font-size: 1.5rem;
       color: var(--choco);
     }
 
     .brand img {
-      width: 48px;
-      height: 48px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--gold);
+      border: 3px solid var(--gold);
       background: var(--bg-soft);
+      box-shadow: 0 6px 18px rgba(74, 40, 28, 0.14);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       font-weight: 500;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
     }
 
     .nav-links a:hover { color: var(--wine); }
@@ -102,9 +134,9 @@
       background: var(--bg-soft);
       border: 1px solid var(--border);
       color: var(--choco);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 1rem;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 1.1rem;
       cursor: pointer;
     }
 
@@ -123,17 +155,29 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 22px;
+      gap: 10px;
+      padding: 12px 24px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       cursor: pointer;
       border: none;
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     .btn:hover { transform: translateY(-2px); }
+
+    .btn-wa-lg {
+      padding: 16px 32px;
+      font-size: 1.08rem;
+      background: #1ea952;
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(30, 169, 82, 0.32);
+    }
+
+    .btn-wa-lg:hover {
+      background: #178d43;
+    }
 
     .btn-primary {
       background: var(--wine);
@@ -155,7 +199,7 @@
     .btn-light:hover { background: var(--bg-soft); }
 
     /* Hero */
-    .hero { padding: 54px 0 60px; }
+    .hero { padding: 52px 0 60px; }
 
     .hero-grid {
       display: grid;
@@ -166,20 +210,20 @@
 
     .hero-script {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-size: clamp(2.1rem, 4vw, 2.8rem);
       color: var(--wine);
       margin-bottom: 4px;
     }
 
     .hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2.15rem, 4.4vw, 3.45rem);
+      font-size: clamp(2.2rem, 4.4vw, 3.5rem);
       line-height: 1.14;
       margin-bottom: 16px;
     }
 
     .hero p {
-      font-size: 1.04rem;
+      font-size: 1.05rem;
       color: var(--text-muted);
       max-width: 520px;
       margin-bottom: 26px;
@@ -188,7 +232,7 @@
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 24px;
     }
 
@@ -248,13 +292,13 @@
     }
 
     .filter-btn {
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--choco);
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
@@ -280,17 +324,21 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease;
     }
 
-    .card:hover { transform: translateY(-4px); }
     .card.hidden { display: none; }
+
+    .card-media {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-soft);
+    }
 
     .card-img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      height: 100%;
       object-fit: cover;
-      background: var(--bg-soft);
     }
 
     .card-body {
@@ -316,6 +364,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-top: 8px;
       padding-top: 12px;
       border-top: 1px solid var(--bg-soft);
@@ -328,24 +377,24 @@
     }
 
     .btn-sm {
-      padding: 7px 14px;
-      font-size: 0.82rem;
-      background: var(--bg-soft);
-      color: var(--choco);
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      background: #1ea952;
+      color: #fff;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
       border: none;
       cursor: pointer;
     }
 
-    .btn-sm:hover { background: var(--wine); color: #fff; }
+    .btn-sm:hover { background: #178d43; }
 
     /* Banner Como Encomendar */
     .order-banner {
       background: linear-gradient(135deg, var(--wine) 0%, var(--wine-dark) 100%);
       color: #fff;
       border-radius: 26px;
-      padding: 44px 30px;
+      padding: 46px 30px;
       text-align: center;
       box-shadow: var(--shadow);
     }
@@ -367,7 +416,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
       max-width: 880px;
-      margin: 0 auto 28px;
+      margin: 0 auto 30px;
     }
 
     .step {
@@ -389,10 +438,43 @@
       margin-bottom: 10px;
     }
 
+    /* Bloco Redes Sociais */
+    .social-box {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 38px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .social-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      margin-bottom: 6px;
+    }
+
+    .social-info p {
+      color: var(--text-muted);
+      max-width: 580px;
+    }
+
+    .btn-ig {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      color: #fff;
+      padding: 15px 28px;
+      font-size: 1rem;
+      box-shadow: 0 10px 24px rgba(131, 58, 180, 0.25);
+    }
+
     /* Sobre */
     .about-grid {
       display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
+      grid-template-columns: 0.9fr 1.1fr;
       gap: 40px;
       align-items: center;
     }
@@ -400,7 +482,7 @@
     .about-logo-card {
       background: var(--bg-soft);
       border: 2px dashed var(--gold);
-      border-radius: 26px;
+      border-radius: 28px;
       padding: 34px;
       display: flex;
       justify-content: center;
@@ -408,8 +490,10 @@
     }
 
     .about-logo-card img {
-      width: 250px;
-      height: 250px;
+      width: 320px;
+      height: 320px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
       border-radius: 50%;
       object-fit: cover;
       box-shadow: var(--shadow);
@@ -417,7 +501,7 @@
 
     .about-text h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 2.05rem;
+      font-size: 2.1rem;
       margin-bottom: 14px;
     }
 
@@ -470,20 +554,24 @@
       padding-top: 18px;
     }
 
-    /* Botão WhatsApp */
+    /* Botão WhatsApp flutuante ampliado */
     .wa-float {
       position: fixed;
       right: 20px;
       bottom: 20px;
-      background: #25d366;
+      background: #1ea952;
       color: #fff;
-      padding: 13px 18px;
+      padding: 16px 26px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.92rem;
-      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+      font-size: 1.05rem;
+      box-shadow: 0 12px 28px rgba(30, 169, 82, 0.42);
       z-index: 99;
+      border: none;
+      cursor: pointer;
     }
+
+    .wa-float:hover { transform: scale(1.04); background: #178d43; }
 
     /* Modal de Encomenda */
     .modal-backdrop {
@@ -541,10 +629,13 @@
       .hero-grid, .about-grid { grid-template-columns: 1fr; text-align: center; }
       .hero p { margin-left: auto; margin-right: auto; }
       .hero-actions, .hero-badges { justify-content: center; }
+      .social-box { justify-content: center; text-align: center; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .grid-3, .steps { grid-template-columns: 1fr; }
       .nav-links, .nav-right .btn { display: none; }
       .menu-toggle { display: inline-flex; }
+      .brand img { width: 62px; height: 62px; }
+      .about-logo-card img { width: 250px; height: 250px; }
     }
 
     @media (max-width: 560px) {
@@ -558,21 +649,21 @@
   <header>
     <div class="container nav">
       <a href="#inicio" class="brand">
-        <img src="logo rose_cakes.jpg" alt="Logo R & R Cakes" onerror="this.style.display='none'" />
-        <span>R &amp; R Cakes</span>
+        <img src="assets/logo rose_cakes.jpg" alt="Logo Rose Cakes" data-fallback-src="logo rose_cakes.jpg" />
+        <span>Rose Cakes</span>
       </a>
 
       <nav class="nav-links">
         <a href="#inicio">Início</a>
         <a href="#cardapio">Cardápio</a>
         <a href="#encomendas">Encomendas</a>
+        <a href="#redes">Redes Sociais</a>
         <a href="#sobre">Sobre Nós</a>
-        <a href="#depoimentos">Depoimentos</a>
       </nav>
 
       <div class="nav-right">
-        <button type="button" class="btn btn-primary js-open-order" data-item="Pedido Geral">
-          Pedir no WhatsApp
+        <button type="button" class="btn btn-wa-lg js-open-order" data-item="Pedido Geral">
+          WhatsApp
         </button>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
       </div>
@@ -582,9 +673,9 @@
       <a href="#inicio">Início</a>
       <a href="#cardapio">Cardápio</a>
       <a href="#encomendas">Encomendas</a>
+      <a href="#redes">Redes Sociais</a>
       <a href="#sobre">Sobre Nós</a>
-      <a href="#depoimentos">Depoimentos</a>
-      <button type="button" class="btn btn-primary js-open-order" data-item="Pedido Geral">
+      <button type="button" class="btn btn-wa-lg js-open-order" data-item="Pedido Geral">
         Pedir no WhatsApp
       </button>
     </div>
@@ -600,7 +691,7 @@
         </p>
 
         <div class="hero-actions">
-          <button type="button" class="btn btn-primary js-open-order" data-item="Encomenda personalizada">
+          <button type="button" class="btn btn-wa-lg js-open-order" data-item="Encomenda personalizada">
             Fazer Pedido via WhatsApp
           </button>
           <a href="#cardapio" class="btn btn-outline">Ver Cardápio Completo</a>
@@ -613,10 +704,12 @@
         </div>
       </div>
 
-      <div class="hero-image-wrap">
+      <div class="hero-image-wrap photo-reveal">
         <img
-          src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
-          alt="Bolo artesanal de chocolate decorado"
+          src="assets/bolos.1.jpg"
+          alt="Bolo artesanal da Rose Cakes"
+          data-asset-base="assets/bolos.1"
+          data-fallback-src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
         />
       </div>
     </div>
@@ -626,7 +719,7 @@
     <div class="container">
       <div class="section-header">
         <h2>Nossos Sucessos</h2>
-        <p>Descubra os doces que mais encantam nossos clientes</p>
+        <p>Fotos reais dos nossos produtos em <code>assets/bolos.1</code>, <code>bolos.2</code>, <code>bolos.3</code> e <code>bolos.4</code></p>
       </div>
 
       <div class="filters" role="tablist" aria-label="Filtrar cardápio">
@@ -638,49 +731,81 @@
 
       <div class="grid-4">
         <article class="card" data-category="bolos">
-          <img class="card-img" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80" alt="Bolos Festivos" />
+          <div class="card-media photo-reveal">
+            <img
+              class="card-img"
+              src="assets/bolos.1.jpg"
+              alt="Bolos Festivos — bolos.1"
+              data-asset-base="assets/bolos.1"
+              data-fallback-src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80"
+            />
+          </div>
           <div class="card-body">
             <h3>Bolos Festivos</h3>
             <p>Massas fofinhas com recheios artesanais e decoração personalizada para sua comemoração.</p>
             <div class="card-footer">
               <span class="price">A partir de R$ 95</span>
-              <button type="button" class="btn-sm js-open-order" data-item="Bolos Festivos">Pedir</button>
+              <button type="button" class="btn-sm js-open-order" data-item="Bolos Festivos">WhatsApp</button>
             </div>
           </div>
         </article>
 
         <article class="card" data-category="docinhos">
-          <img class="card-img" src="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=700&q=80" alt="Doces Gourmet" />
+          <div class="card-media photo-reveal">
+            <img
+              class="card-img"
+              src="assets/bolos.2.jpg"
+              alt="Doces Gourmet — bolos.2"
+              data-asset-base="assets/bolos.2"
+              data-fallback-src="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=700&q=80"
+            />
+          </div>
           <div class="card-body">
             <h3>Doces Gourmet</h3>
             <p>Brigadeiros cremosos, beijinho, ninho com nutella e sabores especiais em caixas ou cento.</p>
             <div class="card-footer">
               <span class="price">A partir de R$ 45</span>
-              <button type="button" class="btn-sm js-open-order" data-item="Doces Gourmet">Pedir</button>
+              <button type="button" class="btn-sm js-open-order" data-item="Doces Gourmet">WhatsApp</button>
             </div>
           </div>
         </article>
 
         <article class="card" data-category="pronta-entrega">
-          <img class="card-img" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=700&q=80" alt="Bolos de Pote e Fatias" />
+          <div class="card-media photo-reveal">
+            <img
+              class="card-img"
+              src="assets/bolos.3.jpg"
+              alt="Bolos de Pote e Fatias — bolos.3"
+              data-asset-base="assets/bolos.3"
+              data-fallback-src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=700&q=80"
+            />
+          </div>
           <div class="card-body">
             <h3>Bolos de Pote &amp; Fatias</h3>
             <p>Camadas generosas de recheio para adoçar a sua tarde ou presentear quem você ama.</p>
             <div class="card-footer">
               <span class="price">A partir de R$ 16</span>
-              <button type="button" class="btn-sm js-open-order" data-item="Bolos de Pote & Fatias">Pedir</button>
+              <button type="button" class="btn-sm js-open-order" data-item="Bolos de Pote & Fatias">WhatsApp</button>
             </div>
           </div>
         </article>
 
         <article class="card" data-category="pronta-entrega">
-          <img class="card-img" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80" alt="Brownies e Cookies" />
+          <div class="card-media photo-reveal">
+            <img
+              class="card-img"
+              src="assets/bolos.4.jpg"
+              alt="Brownies e Cookies — bolos.4"
+              data-asset-base="assets/bolos.4"
+              data-fallback-src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80"
+            />
+          </div>
           <div class="card-body">
             <h3>Brownies &amp; Cookies</h3>
             <p>Casquinha crocante por fora e interior úmido com chocolate de verdade.</p>
             <div class="card-footer">
               <span class="price">A partir de R$ 12</span>
-              <button type="button" class="btn-sm js-open-order" data-item="Brownies & Cookies">Pedir</button>
+              <button type="button" class="btn-sm js-open-order" data-item="Brownies & Cookies">WhatsApp</button>
             </div>
           </div>
         </article>
@@ -712,30 +837,65 @@
           </div>
         </div>
 
-        <button type="button" class="btn btn-light js-open-order" data-item="Encomenda rápida">
+        <button type="button" class="btn btn-wa-lg js-open-order" data-item="Encomenda rápida">
           Chamar no WhatsApp Agora
         </button>
       </div>
     </div>
   </section>
 
+  <section id="redes">
+    <div class="container">
+      <div class="social-box">
+        <div class="social-info">
+          <h2>Redes Sociais — @rosecakes.oficial</h2>
+          <p>
+            Acompanhe fornadas do dia, bastidores, encomendas personalizadas e novidades da Rose Cakes diretamente no nosso Instagram.
+          </p>
+        </div>
+
+        <a
+          href="https://www.instagram.com/rosecakes.oficial?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw=="
+          class="btn btn-ig"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir Instagram da Rose Cakes
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section id="sobre">
     <div class="container about-grid">
-      <div class="about-logo-card">
-        <img src="logo rose_cakes.jpg" alt="R & R Cakes" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80'" />
+      <div class="about-logo-card photo-reveal">
+        <img
+          src="assets/logo rose_cakes.jpg"
+          alt="Rose Cakes"
+          data-fallback-src="logo rose_cakes.jpg"
+        />
       </div>
 
       <div class="about-text">
-        <h2>Sobre a R &amp; R Cakes</h2>
+        <h2>Sobre a Rose Cakes</h2>
         <p>
           Nascemos com um propósito simples: transformar ingredientes selecionados em memórias afetivas. Cada bolo, fatia e docinho é preparado de forma artesanal, com cuidado em cada detalhe.
         </p>
         <p>
-          Seja para uma festa especial ou para aquela vontade de um doce no meio da tarde, a R &amp; R Cakes está pronta para deixar o seu dia ainda mais doce.
+          Seja para uma festa especial ou para aquela vontade de um doce no meio da tarde, a Rose Cakes está pronta para deixar o seu dia ainda mais doce.
         </p>
         <div class="hero-actions" style="margin-top: 20px; margin-bottom: 0;">
-          <a href="#" id="igLink" class="btn btn-outline" target="_blank" rel="noopener">Seguir no Instagram</a>
-          <button type="button" class="btn btn-primary js-open-order" data-item="Atendimento R & R Cakes">Falar Conosco</button>
+          <a
+            href="https://www.instagram.com/rosecakes.oficial?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw=="
+            class="btn btn-outline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Seguir no Instagram
+          </a>
+          <button type="button" class="btn btn-wa-lg js-open-order" data-item="Atendimento Rose Cakes">
+            Falar no WhatsApp
+          </button>
         </div>
       </div>
     </div>
@@ -751,7 +911,7 @@
       <div class="grid-3">
         <article class="quote-card">
           <div class="stars">★★★★★</div>
-          <p>"O bolo chegou super molhadinho e lindo na mesa. Todo mundo pediu o contato da R &amp; R Cakes."</p>
+          <p>"O bolo chegou super molhadinho e lindo na mesa. Todo mundo pediu o contato da Rose Cakes."</p>
           <div class="quote-author">Camila S.</div>
         </article>
 
@@ -774,7 +934,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <strong style="font-family: 'Playfair Display', serif; font-size: 1.25rem;">R &amp; R Cakes</strong>
+          <strong style="font-family: 'Playfair Display', serif; font-size: 1.3rem;">Rose Cakes</strong>
           <p style="font-size: 0.88rem; opacity: 0.85;">Seu dia ainda mais doce • <span id="cityLabel">Lauro de Freitas e região</span></p>
         </div>
 
@@ -782,13 +942,13 @@
           <a href="#inicio">Início</a>
           <a href="#cardapio">Cardápio</a>
           <a href="#encomendas">Encomendas</a>
-          <a href="#depoimentos">Depoimentos</a>
-          <a href="#" id="footerIgLink" target="_blank" rel="noopener">Instagram</a>
+          <a href="#redes">Instagram</a>
+          <a href="#" class="js-open-order" data-item="Contato pelo rodapé">WhatsApp</a>
         </div>
       </div>
 
       <div class="copyright">
-        © <span id="year"></span> R &amp; R Cakes. Todos os direitos reservados.
+        © <span id="year"></span> Rose Cakes. Todos os direitos reservados.
       </div>
     </div>
   </footer>
@@ -799,7 +959,7 @@
 
   <div class="modal-backdrop" id="orderModal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <h3 id="modalTitle">Montar Pedido</h3>
+      <h3 id="modalTitle">Montar Pedido — Rose Cakes</h3>
       <p>Preencha os detalhes para abrir o WhatsApp com sua mensagem pronta.</p>
 
       <form id="orderForm">
@@ -831,23 +991,61 @@
 
         <div class="modal-actions">
           <button type="button" class="btn btn-outline" id="closeModal">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Enviar no WhatsApp</button>
+          <button type="submit" class="btn btn-wa-lg">Enviar no WhatsApp</button>
         </div>
       </form>
     </div>
   </div>
 
   <script>
-    // ====== DADOS DA CONFEITARIA ======
+    // ====== DADOS DA ROSE CAKES ======
     const WHATSAPP_NUMERO = "5571999999999"; // DDI + DDD + número (só dígitos)
-    const INSTAGRAM_URL = "https://instagram.com/";
     const CIDADE_REGIAO = "Lauro de Freitas e região";
-    // ===================================
+    // =================================
 
     document.getElementById("year").textContent = new Date().getFullYear();
     document.getElementById("cityLabel").textContent = CIDADE_REGIAO;
-    document.getElementById("igLink").href = INSTAGRAM_URL;
-    document.getElementById("footerIgLink").href = INSTAGRAM_URL;
+
+    // Fallback automático para fotos em assets/bolos.1 (.jpg, .jpeg, .png, .webp)
+    document.querySelectorAll("img[data-fallback-src]").forEach((img) => {
+      const base = img.dataset.assetBase;
+      const exts = base ? [".jpg", ".jpeg", ".png", ".webp"] : [];
+      let extIndex = 0;
+      let triedRootFallback = false;
+
+      img.addEventListener("error", () => {
+        if (base && extIndex < exts.length) {
+          const nextSrc = base + exts[extIndex++];
+          if (nextSrc !== img.getAttribute("src")) {
+            img.src = nextSrc;
+            return;
+          }
+        }
+        if (!triedRootFallback && img.dataset.fallbackSrc) {
+          triedRootFallback = true;
+          img.src = img.dataset.fallbackSrc;
+        }
+      });
+    });
+
+    // Animação de entrada nas fotos ao rolar
+    const revealEls = document.querySelectorAll(".photo-reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+    }
 
     // Menu mobile
     const menuToggle = document.getElementById("menuToggle");
@@ -907,7 +1105,7 @@
       const notes = document.getElementById("orderNotes").value.trim();
 
       const lines = [
-        "Olá! Vim pelo site da R & R Cakes.",
+        "Olá! Vim pelo site da Rose Cakes.",
         `Nome: ${name}`,
         `Item: ${item}`,
         date ? `Data desejada: ${date}` : null,
