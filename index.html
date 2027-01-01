@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rose Cakes — Seu dia ainda mais doce</title>
-  <meta name="description" content="Bolos artesanais, fatias, docinhos gourmet e brownies feitos com amor pela Rose Cakes." />
+  <meta name="description" content="Geladinhos gourmet, bolos artesanais, fatias, docinhos e brownies feitos com amor pela Rose Cakes." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,6 +20,7 @@
       --choco: #4a281c;
       --text-muted: #705549;
       --gold: #c99a62;
+      --gold-bright: #f4d08a;
       --border: #ecd9c6;
       --shadow: 0 12px 32px rgba(74, 40, 28, 0.08);
       --radius: 20px;
@@ -58,7 +59,7 @@
       transition: width 0.08s linear;
     }
 
-    /* Camada de fundo: mini brigadeiros subindo e beijinhos descendo */
+    /* Camada de fundo: brigadeiros na forminha subindo e beijinhos na forminha descendo */
     .sweets-bg {
       position: fixed;
       inset: 0;
@@ -69,45 +70,33 @@
 
     .sweet-piece {
       position: absolute;
-      width: var(--size, 34px);
-      height: var(--size, 34px);
-      opacity: var(--opacity, 0.22);
+      width: var(--size, 52px);
+      height: var(--size, 52px);
+      opacity: var(--opacity, 0.34);
       will-change: transform;
-      filter: drop-shadow(0 4px 10px rgba(74, 40, 28, 0.14));
+      filter: drop-shadow(0 5px 12px rgba(74, 40, 28, 0.16));
     }
 
     .sweet-piece.brigadeiro {
-      bottom: -80px;
-      animation: brigadeiro-rise var(--duration, 18s) linear var(--delay, 0s) infinite;
+      bottom: -95px;
+      animation: brigadeiro-rise var(--duration, 21s) linear var(--delay, 0s) infinite;
     }
 
     .sweet-piece.beijinho {
-      top: -80px;
-      animation: beijinho-fall var(--duration, 20s) linear var(--delay, 0s) infinite;
+      top: -95px;
+      animation: beijinho-fall var(--duration, 23s) linear var(--delay, 0s) infinite;
     }
 
     @keyframes brigadeiro-rise {
-      0% {
-        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.92);
-      }
-      50% {
-        transform: translate3d(var(--drift, 24px), -55vh, 0) rotate(185deg) scale(1.04);
-      }
-      100% {
-        transform: translate3d(calc(var(--drift, 24px) * -0.5), -118vh, 0) rotate(360deg) scale(0.95);
-      }
+      0% { transform: translate3d(0, 0, 0) rotate(-6deg) scale(0.94); }
+      50% { transform: translate3d(var(--drift, 24px), -55vh, 0) rotate(12deg) scale(1.03); }
+      100% { transform: translate3d(calc(var(--drift, 24px) * -0.5), -118vh, 0) rotate(-8deg) scale(0.96); }
     }
 
     @keyframes beijinho-fall {
-      0% {
-        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.94);
-      }
-      50% {
-        transform: translate3d(calc(var(--drift, 24px) * -1), 55vh, 0) rotate(-185deg) scale(1.05);
-      }
-      100% {
-        transform: translate3d(calc(var(--drift, 24px) * 0.4), 118vh, 0) rotate(-360deg) scale(0.94);
-      }
+      0% { transform: translate3d(0, 0, 0) rotate(6deg) scale(0.95); }
+      50% { transform: translate3d(calc(var(--drift, 24px) * -1), 55vh, 0) rotate(-12deg) scale(1.04); }
+      100% { transform: translate3d(calc(var(--drift, 24px) * 0.4), 118vh, 0) rotate(8deg) scale(0.95); }
     }
 
     /* Animações de entrada na rolagem */
@@ -139,16 +128,10 @@
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .photo-reveal.is-visible:hover img {
-      transform: scale(1.045);
-    }
+    .photo-reveal.is-visible:hover img { transform: scale(1.045); }
 
     @media (prefers-reduced-motion: reduce) {
-      .sweets-bg,
-      .sweet-piece,
-      .scroll-reveal,
-      .photo-reveal,
-      .photo-reveal img {
+      .sweets-bg, .sweet-piece, .scroll-reveal, .photo-reveal, .photo-reveal img {
         display: none !important;
         animation: none !important;
         opacity: 1 !important;
@@ -205,11 +188,7 @@
 
     .nav-links a:hover { color: var(--wine); }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
 
     .menu-toggle {
       display: none;
@@ -258,29 +237,11 @@
     }
 
     .btn-wa-lg:hover { background: #178d43; }
-
-    .btn-primary {
-      background: var(--wine);
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(106, 36, 52, 0.22);
-    }
-
-    .btn-primary:hover { background: var(--wine-dark); }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--choco);
-      border: 1.5px solid var(--border);
-    }
-
+    .btn-outline { background: #fff; color: var(--choco); border: 1.5px solid var(--border); }
     .btn-outline:hover { border-color: var(--wine); color: var(--wine); }
 
     /* Hero */
-    .hero {
-      padding: 52px 0 60px;
-      position: relative;
-      z-index: 2;
-    }
+    .hero { padding: 52px 0 60px; position: relative; z-index: 2; }
 
     .hero-grid {
       display: grid;
@@ -303,25 +264,9 @@
       margin-bottom: 16px;
     }
 
-    .hero p {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 520px;
-      margin-bottom: 26px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .hero p { font-size: 1.05rem; color: var(--text-muted); max-width: 520px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .badge {
       background: rgba(249, 236, 221, 0.92);
@@ -349,33 +294,13 @@
     }
 
     /* Seções */
-    section {
-      padding: 56px 0;
-      position: relative;
-      z-index: 2;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .section-header h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 3.2vw, 2.45rem);
-      margin-bottom: 8px;
-    }
-
+    section { padding: 56px 0; position: relative; z-index: 2; }
+    .section-header { text-align: center; margin-bottom: 30px; }
+    .section-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.2vw, 2.45rem); margin-bottom: 8px; }
     .section-header p { color: var(--text-muted); }
 
-    /* Filtros Cardápio */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
+    /* Filtros */
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 28px; }
 
     .filter-btn {
       padding: 9px 18px;
@@ -388,63 +313,107 @@
       cursor: pointer;
     }
 
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--wine);
-      color: #fff;
-      border-color: var(--wine);
-    }
+    .filter-btn.active, .filter-btn:hover { background: var(--wine); color: #fff; border-color: var(--wine); }
 
     /* Grid Cardápio */
-    .grid-4 {
+    .grid-cards {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
     }
 
     .card {
-      background: rgba(255, 255, 255, 0.96);
+      position: relative;
+      background: rgba(255, 255, 255, 0.97);
       border-radius: var(--radius);
       overflow: hidden;
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
+    .card:hover { transform: translateY(-6px); box-shadow: 0 18px 38px rgba(74, 40, 28, 0.14); }
     .card.hidden { display: none; }
+
+    /* Destaque especial: Geladinhos Gourmet (Carro-Chefe) */
+    .card.flagship {
+      grid-column: span 2;
+      border: 2px solid var(--gold);
+      background: linear-gradient(160deg, #fffdf9 0%, #fff4e6 100%);
+      box-shadow: 0 16px 42px rgba(106, 36, 52, 0.16), 0 0 0 4px rgba(201, 154, 98, 0.18);
+    }
+
+    .card.flagship::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 22%,
+        rgba(255, 248, 224, 0.55) 45%,
+        rgba(244, 208, 138, 0.72) 50%,
+        rgba(255, 248, 224, 0.55) 55%,
+        transparent 78%
+      );
+      transform: translateX(-140%);
+      animation: flagship-shimmer 4.6s ease-in-out infinite;
+    }
+
+    .card.flagship:hover {
+      border-color: var(--wine);
+      box-shadow: 0 22px 52px rgba(106, 36, 52, 0.25), 0 0 28px rgba(244, 208, 138, 0.65);
+    }
+
+    .card.flagship:hover::before {
+      animation: flagship-shimmer-hover 0.95s ease forwards;
+    }
+
+    @keyframes flagship-shimmer {
+      0%, 72% { transform: translateX(-140%); }
+      100% { transform: translateX(140%); }
+    }
+
+    @keyframes flagship-shimmer-hover {
+      0% { transform: translateX(-140%); }
+      100% { transform: translateX(140%); }
+    }
+
+    .flagship-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 5;
+      background: linear-gradient(135deg, var(--wine) 0%, #9b384f 100%);
+      color: var(--gold-bright);
+      border: 1px solid rgba(244, 208, 138, 0.65);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(79, 24, 37, 0.28);
+    }
 
     .card-media {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 10;
       overflow: hidden;
       background: var(--bg-soft);
     }
 
-    .card-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .card:not(.flagship) .card-media { aspect-ratio: 4 / 3; }
 
-    .card-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 8px;
-    }
+    .card-img { width: 100%; height: 100%; object-fit: cover; }
 
-    .card-body h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.18rem;
-    }
-
-    .card-body p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      flex: 1;
-    }
+    .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; }
+    .card.flagship .card-body h3 { font-size: 1.55rem; color: var(--wine-dark); }
+    .card-body p { font-size: 0.9rem; color: var(--text-muted); flex: 1; }
 
     .card-footer {
       display: flex;
@@ -456,14 +425,10 @@
       border-top: 1px solid var(--bg-soft);
     }
 
-    .price {
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--wine);
-    }
+    .price { font-weight: 700; font-size: 0.95rem; color: var(--wine); }
 
     .btn-sm {
-      padding: 10px 16px;
+      padding: 10px 18px;
       font-size: 0.88rem;
       background: #1ea952;
       color: #fff;
@@ -475,6 +440,12 @@
 
     .btn-sm:hover { background: #178d43; }
 
+    .card.flagship .btn-sm {
+      padding: 12px 24px;
+      font-size: 0.96rem;
+      box-shadow: 0 8px 20px rgba(30, 169, 82, 0.32);
+    }
+
     /* Banner Como Encomendar */
     .order-banner {
       background: linear-gradient(135deg, var(--wine) 0%, var(--wine-dark) 100%);
@@ -485,25 +456,9 @@
       box-shadow: var(--shadow);
     }
 
-    .order-banner h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 3vw, 2.3rem);
-      margin-bottom: 10px;
-    }
-
-    .order-banner p {
-      color: rgba(255, 255, 255, 0.9);
-      max-width: 620px;
-      margin: 0 auto 26px;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      max-width: 880px;
-      margin: 0 auto 30px;
-    }
+    .order-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.3rem); margin-bottom: 10px; }
+    .order-banner p { color: rgba(255, 255, 255, 0.9); max-width: 620px; margin: 0 auto 26px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 880px; margin: 0 auto 30px; }
 
     .step {
       background: rgba(255, 255, 255, 0.11);
@@ -524,7 +479,7 @@
       margin-bottom: 10px;
     }
 
-    /* Bloco Redes Sociais */
+    /* Redes Sociais */
     .social-box {
       background: rgba(249, 236, 221, 0.96);
       border: 1.5px solid var(--border);
@@ -538,16 +493,8 @@
       box-shadow: var(--shadow);
     }
 
-    .social-info h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.65rem, 3vw, 2.15rem);
-      margin-bottom: 6px;
-    }
-
-    .social-info p {
-      color: var(--text-muted);
-      max-width: 580px;
-    }
+    .social-info h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.65rem, 3vw, 2.15rem); margin-bottom: 6px; }
+    .social-info p { color: var(--text-muted); max-width: 580px; }
 
     .btn-ig {
       background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
@@ -558,12 +505,7 @@
     }
 
     /* Sobre */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 40px;
-      align-items: center;
-    }
+    .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: center; }
 
     .about-logo-card {
       background: rgba(249, 236, 221, 0.95);
@@ -585,64 +527,24 @@
       box-shadow: var(--shadow);
     }
 
-    .about-text h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.1rem;
-      margin-bottom: 14px;
-    }
-
+    .about-text h2 { font-family: 'Playfair Display', serif; font-size: 2.1rem; margin-bottom: 14px; }
     .about-text p { color: var(--text-muted); margin-bottom: 14px; }
 
     /* Depoimentos */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .quote-card {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .quote-card { background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
     .stars { color: var(--gold); margin-bottom: 10px; font-size: 0.95rem; }
     .quote-card p { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 14px; }
     .quote-author { font-weight: 700; font-size: 0.9rem; color: var(--choco); }
 
     /* Footer */
-    footer {
-      background: var(--choco);
-      color: #f6ebe0;
-      padding: 36px 0 24px;
-      margin-top: 24px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .footer-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
+    footer { background: var(--choco); color: #f6ebe0; padding: 36px 0 24px; margin-top: 24px; position: relative; z-index: 2; }
+    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; }
     .footer-links a:hover { color: var(--gold); }
+    .copyright { text-align: center; font-size: 0.84rem; color: rgba(246, 235, 224, 0.72); padding-top: 18px; }
 
-    .copyright {
-      text-align: center;
-      font-size: 0.84rem;
-      color: rgba(246, 235, 224, 0.72);
-      padding-top: 18px;
-    }
-
-    /* Botão WhatsApp flutuante ampliado */
+    /* Botão WhatsApp flutuante */
     .wa-float {
       position: fixed;
       right: 20px;
@@ -661,64 +563,23 @@
 
     .wa-float:hover { transform: scale(1.04); background: #178d43; }
 
-    /* Modal de Encomenda */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(34, 15, 11, 0.62);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 200;
-    }
-
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(34, 15, 11, 0.62); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 200; }
     .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: min(460px, 100%);
-      background: #fff;
-      border-radius: 22px;
-      padding: 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
-    }
-
-    .modal h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.45rem;
-      margin-bottom: 6px;
-    }
-
+    .modal { width: min(460px, 100%); background: #fff; border-radius: 22px; padding: 26px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25); }
+    .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.45rem; margin-bottom: 6px; }
     .modal p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; }
-
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-family: inherit;
-      font-size: 0.93rem;
-      background: var(--bg-cream);
-      color: var(--choco);
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: flex-end;
-      margin-top: 18px;
-    }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); font-family: inherit; font-size: 0.93rem; background: var(--bg-cream); color: var(--choco); }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
 
     @media (max-width: 980px) {
       .hero-grid, .about-grid { grid-template-columns: 1fr; text-align: center; }
       .hero p { margin-left: auto; margin-right: auto; }
       .hero-actions, .hero-badges { justify-content: center; }
       .social-box { justify-content: center; text-align: center; }
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-cards { grid-template-columns: repeat(2, 1fr); }
       .grid-3, .steps { grid-template-columns: 1fr; }
       .nav-links, .nav-right .btn { display: none; }
       .menu-toggle { display: inline-flex; }
@@ -726,8 +587,9 @@
       .about-logo-card img { width: 250px; height: 250px; }
     }
 
-    @media (max-width: 560px) {
-      .grid-4 { grid-template-columns: 1fr; }
+    @media (max-width: 640px) {
+      .grid-cards { grid-template-columns: 1fr; }
+      .card.flagship { grid-column: span 1; }
       .footer-grid { flex-direction: column; text-align: center; }
     }
   </style>
@@ -735,8 +597,6 @@
 <body>
 
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-  <!-- Mini brigadeiros subindo e mini beijinhos descendo -->
   <div class="sweets-bg" id="sweetsBg" aria-hidden="true"></div>
 
   <header>
@@ -755,7 +615,7 @@
       </nav>
 
       <div class="nav-right">
-        <button type="button" class="btn btn-wa-lg js-open-order" data-item="Pedido Geral">
+        <button type="button" class="btn btn-wa-lg js-open-order" data-item="Geladinhos Gourmet (Carro-Chefe)">
           WhatsApp
         </button>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
@@ -768,7 +628,7 @@
       <a href="#encomendas">Encomendas</a>
       <a href="#redes">Redes Sociais</a>
       <a href="#sobre">Sobre Nós</a>
-      <button type="button" class="btn btn-wa-lg js-open-order" data-item="Pedido Geral">
+      <button type="button" class="btn btn-wa-lg js-open-order" data-item="Geladinhos Gourmet (Carro-Chefe)">
         Pedir no WhatsApp
       </button>
     </div>
@@ -778,21 +638,21 @@
     <div class="container hero-grid">
       <div class="scroll-reveal">
         <div class="hero-script">Seu dia ainda mais doce</div>
-        <h1>Bolos Artesanais &amp; Doces Feitos com Amor</h1>
+        <h1>Geladinhos Gourmet, Bolos &amp; Doces Feitos com Amor</h1>
         <p>
-          Encomende bolos festivos, fatias, docinhos gourmet e brownies sob medida para tornar qualquer momento inesquecível.
+          Nosso carro-chefe são os geladinhos gourmet cremosos — além de bolos festivos, fatias, docinhos e brownies sob medida.
         </p>
 
         <div class="hero-actions">
-          <button type="button" class="btn btn-wa-lg js-open-order" data-item="Encomenda personalizada">
-            Fazer Pedido via WhatsApp
+          <button type="button" class="btn btn-wa-lg js-open-order" data-item="Geladinhos Gourmet (Carro-Chefe)">
+            Pedir Geladinhos no WhatsApp
           </button>
           <a href="#cardapio" class="btn btn-outline">Ver Cardápio Completo</a>
         </div>
 
         <div class="hero-badges">
+          <span class="badge">✦ Carro-Chefe: Geladinhos Gourmet</span>
           <span class="badge">♡ Receitas Caseiras</span>
-          <span class="badge">✦ Ingredientes Selecionados</span>
           <span class="badge">⚡ Encomendas Rápidas</span>
         </div>
       </div>
@@ -801,7 +661,7 @@
         <img
           id="heroPhoto"
           src="assets/bolos.1.jpg"
-          alt="Bolo artesanal da Rose Cakes"
+          alt="Destaques da Rose Cakes"
           data-asset-base="assets/bolos.1"
           data-fallback-src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
         />
@@ -813,24 +673,47 @@
     <div class="container">
       <div class="section-header scroll-reveal">
         <h2>Nossos Sucessos</h2>
-        <p>Fotos reais dos nossos produtos em <code>assets/bolos.1</code>, <code>bolos.2</code>, <code>bolos.3</code> e <code>bolos.4</code></p>
+        <p>Fotos reais em <code>assets/bolos.1</code>, <code>bolos.2</code>, <code>bolos.3</code>, <code>bolos.4</code> e <code>bolos.5</code></p>
       </div>
 
       <div class="filters scroll-reveal" role="tablist" aria-label="Filtrar cardápio">
         <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+        <button type="button" class="filter-btn" data-filter="geladinhos">Geladinhos</button>
         <button type="button" class="filter-btn" data-filter="bolos">Bolos</button>
         <button type="button" class="filter-btn" data-filter="docinhos">Docinhos</button>
         <button type="button" class="filter-btn" data-filter="pronta-entrega">Fatia &amp; Brownie</button>
       </div>
 
-      <div class="grid-4">
-        <article class="card scroll-reveal" data-category="bolos" style="--stagger: 0ms;">
+      <div class="grid-cards">
+        <!-- CARRO-CHEFE: GELADINHOS GOURMET -->
+        <article class="card flagship scroll-reveal" data-category="geladinhos" style="--stagger: 0ms;">
+          <span class="flagship-tag">★ Carro-Chefe da Casa</span>
           <div class="card-media photo-reveal" style="--stagger: 40ms;">
             <img
               class="card-img"
               src="assets/bolos.1.jpg"
-              alt="Bolos Festivos — bolos.1"
+              alt="Geladinhos Gourmet — bolos.1"
               data-asset-base="assets/bolos.1"
+              data-fallback-src="https://images.unsplash.com/photo-1501443762994-82bd47bb89a7?auto=format&fit=crop&w=1000&q=80"
+            />
+          </div>
+          <div class="card-body">
+            <h3>Geladinhos Gourmet</h3>
+            <p>Cremosos, intensos e feitos com recheios artesanais (brigadeiro, ninho com nutella, morango e especiais). O queridinho de quem pede uma vez e volta sempre.</p>
+            <div class="card-footer">
+              <span class="price">Carro-chefe • Sabores variados</span>
+              <button type="button" class="btn-sm js-open-order" data-item="Geladinhos Gourmet (Carro-Chefe)">Pedir Geladinhos</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card scroll-reveal" data-category="bolos" style="--stagger: 90ms;">
+          <div class="card-media photo-reveal" style="--stagger: 120ms;">
+            <img
+              class="card-img"
+              src="assets/bolos.2.jpg"
+              alt="Bolos Festivos — bolos.2"
+              data-asset-base="assets/bolos.2"
               data-fallback-src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80"
             />
           </div>
@@ -844,19 +727,19 @@
           </div>
         </article>
 
-        <article class="card scroll-reveal" data-category="docinhos" style="--stagger: 90ms;">
-          <div class="card-media photo-reveal" style="--stagger: 120ms;">
+        <article class="card scroll-reveal" data-category="docinhos" style="--stagger: 160ms;">
+          <div class="card-media photo-reveal" style="--stagger: 180ms;">
             <img
               class="card-img"
-              src="assets/bolos.2.jpg"
-              alt="Doces Gourmet — bolos.2"
-              data-asset-base="assets/bolos.2"
+              src="assets/bolos.3.jpg"
+              alt="Doces Gourmet — bolos.3"
+              data-asset-base="assets/bolos.3"
               data-fallback-src="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=700&q=80"
             />
           </div>
           <div class="card-body">
             <h3>Doces Gourmet</h3>
-            <p>Brigadeiros cremosos, beijinho, ninho com nutella e sabores especiais em caixas ou cento.</p>
+            <p>Brigadeiros e beijinhos cremosos em forminhas especiais, em caixas ou cento.</p>
             <div class="card-footer">
               <span class="price">A partir de R$ 45</span>
               <button type="button" class="btn-sm js-open-order" data-item="Doces Gourmet">WhatsApp</button>
@@ -864,19 +747,19 @@
           </div>
         </article>
 
-        <article class="card scroll-reveal" data-category="pronta-entrega" style="--stagger: 180ms;">
-          <div class="card-media photo-reveal" style="--stagger: 200ms;">
+        <article class="card scroll-reveal" data-category="pronta-entrega" style="--stagger: 220ms;">
+          <div class="card-media photo-reveal" style="--stagger: 240ms;">
             <img
               class="card-img"
-              src="assets/bolos.3.jpg"
-              alt="Bolos de Pote e Fatias — bolos.3"
-              data-asset-base="assets/bolos.3"
+              src="assets/bolos.4.jpg"
+              alt="Bolos de Pote e Fatias — bolos.4"
+              data-asset-base="assets/bolos.4"
               data-fallback-src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=700&q=80"
             />
           </div>
           <div class="card-body">
             <h3>Bolos de Pote &amp; Fatias</h3>
-            <p>Camadas generosas de recheio para adoçar a sua tarde ou presentear quem você ama.</p>
+            <p>Camadas generosas de recheio para adoçar a sua tarde ou presentear.</p>
             <div class="card-footer">
               <span class="price">A partir de R$ 16</span>
               <button type="button" class="btn-sm js-open-order" data-item="Bolos de Pote & Fatias">WhatsApp</button>
@@ -884,13 +767,13 @@
           </div>
         </article>
 
-        <article class="card scroll-reveal" data-category="pronta-entrega" style="--stagger: 270ms;">
-          <div class="card-media photo-reveal" style="--stagger: 280ms;">
+        <article class="card scroll-reveal" data-category="pronta-entrega" style="--stagger: 280ms;">
+          <div class="card-media photo-reveal" style="--stagger: 300ms;">
             <img
               class="card-img"
-              src="assets/bolos.4.jpg"
-              alt="Brownies e Cookies — bolos.4"
-              data-asset-base="assets/bolos.4"
+              src="assets/bolos.5.jpg"
+              alt="Brownies e Cookies — bolos.5"
+              data-asset-base="assets/bolos.5"
               data-fallback-src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80"
             />
           </div>
@@ -917,17 +800,17 @@
           <div class="step scroll-reveal" style="--stagger: 0ms;">
             <div class="step-num">1</div>
             <h3>Escolha o Doce</h3>
-            <span>Selecione seus bolos, fatias ou docinhos favoritos.</span>
+            <span>Geladinhos gourmet, bolos, fatias ou docinhos.</span>
           </div>
           <div class="step scroll-reveal" style="--stagger: 120ms;">
             <div class="step-num">2</div>
             <h3>Combine a Data</h3>
-            <span>Chame no WhatsApp para confirmar disponibilidade e sabor.</span>
+            <span>Chame no WhatsApp para confirmar sabores e entrega.</span>
           </div>
           <div class="step scroll-reveal" style="--stagger: 240ms;">
             <div class="step-num">3</div>
             <h3>Aproveite!</h3>
-            <span>Retire ou receba fresquinho para deixar seu dia ainda mais doce.</span>
+            <span>Receba fresquinho para deixar seu dia ainda mais doce.</span>
           </div>
         </div>
 
@@ -944,7 +827,7 @@
         <div class="social-info">
           <h2>Redes Sociais — @rosecakes.oficial</h2>
           <p>
-            Acompanhe fornadas do dia, bastidores, encomendas personalizadas e novidades da Rose Cakes diretamente no nosso Instagram.
+            Acompanhe sabores do dia de geladinhos gourmet, bastidores, encomendas personalizadas e novidades da Rose Cakes.
           </p>
         </div>
 
@@ -963,20 +846,13 @@
   <section id="sobre">
     <div class="container about-grid">
       <div class="about-logo-card photo-reveal">
-        <img
-          src="assets/logo rose_cakes.jpg"
-          alt="Rose Cakes"
-          data-fallback-src="logo rose_cakes.jpg"
-        />
+        <img src="assets/logo rose_cakes.jpg" alt="Rose Cakes" data-fallback-src="logo rose_cakes.jpg" />
       </div>
 
       <div class="about-text scroll-reveal" style="--stagger: 120ms;">
         <h2>Sobre a Rose Cakes</h2>
         <p>
-          Nascemos com um propósito simples: transformar ingredientes selecionados em memórias afetivas. Cada bolo, fatia e docinho é preparado de forma artesanal, com cuidado em cada detalhe.
-        </p>
-        <p>
-          Seja para uma festa especial ou para aquela vontade de um doce no meio da tarde, a Rose Cakes está pronta para deixar o seu dia ainda mais doce.
+          Nascemos com um propósito simples: transformar ingredientes selecionados em memórias afetivas. Nossos geladinhos gourmet lideram o cardápio, ao lado de bolos e doces feitos com cuidado em cada detalhe.
         </p>
         <div class="hero-actions" style="margin-top: 20px; margin-bottom: 0;">
           <a
@@ -1005,19 +881,19 @@
       <div class="grid-3">
         <article class="quote-card scroll-reveal" style="--stagger: 0ms;">
           <div class="stars">★★★★★</div>
-          <p>"O bolo chegou super molhadinho e lindo na mesa. Todo mundo pediu o contato da Rose Cakes."</p>
+          <p>"Os geladinhos gourmet são viciantes — super cremosos e com recheio de verdade."</p>
           <div class="quote-author">Camila S.</div>
         </article>
 
         <article class="quote-card scroll-reveal" style="--stagger: 110ms;">
           <div class="stars">★★★★★</div>
-          <p>"Os docinhos gourmet não são enjoativos e o atendimento pelo WhatsApp foi muito rápido."</p>
+          <p>"Os brigadeiros e beijinhos não são enjoativos e o atendimento pelo WhatsApp foi muito rápido."</p>
           <div class="quote-author">Rafael M.</div>
         </article>
 
         <article class="quote-card scroll-reveal" style="--stagger: 220ms;">
           <div class="stars">★★★★★</div>
-          <p>"Peço brownie e bolo de pote toda semana. Sempre fresquinhos e bem embalados."</p>
+          <p>"Peço geladinhos e bolo de pote toda semana. Sempre fresquinhos e bem embalados."</p>
           <div class="quote-author">Juliana P.</div>
         </article>
       </div>
@@ -1047,7 +923,7 @@
     </div>
   </footer>
 
-  <button type="button" class="wa-float js-open-order" data-item="Pedido pelo botão flutuante">
+  <button type="button" class="wa-float js-open-order" data-item="Geladinhos Gourmet (Carro-Chefe)">
     WhatsApp
   </button>
 
@@ -1065,6 +941,7 @@
         <div class="field">
           <label for="orderItem">Produto desejado</label>
           <select id="orderItem">
+            <option value="Geladinhos Gourmet (Carro-Chefe)">Geladinhos Gourmet (Carro-Chefe)</option>
             <option value="Bolos Festivos">Bolos Festivos</option>
             <option value="Doces Gourmet">Doces Gourmet</option>
             <option value="Bolos de Pote & Fatias">Bolos de Pote &amp; Fatias</option>
@@ -1080,7 +957,7 @@
 
         <div class="field">
           <label for="orderNotes">Sabores ou observações</label>
-          <textarea id="orderNotes" rows="3" placeholder="Ex.: recheio de brigadeiro, retirada no local..."></textarea>
+          <textarea id="orderNotes" rows="3" placeholder="Ex.: 10 geladinhos gourmet, retirada no local..."></textarea>
         </div>
 
         <div class="modal-actions">
@@ -1092,54 +969,50 @@
   </div>
 
   <script>
-    // ====== DADOS DA ROSE CAKES ======
-    const WHATSAPP_NUMERO = "5571999999999"; // DDI + DDD + número (só dígitos)
+    const WHATSAPP_NUMERO = "5571999999999";
     const CIDADE_REGIAO = "Lauro de Freitas e região";
-    // =================================
 
     document.getElementById("year").textContent = new Date().getFullYear();
     document.getElementById("cityLabel").textContent = CIDADE_REGIAO;
 
-    // Gera mini brigadeiros (subindo) e mini beijinhos (descendo) no fundo
+    // Brigadeiros na forminha (subindo) e beijinhos na forminha (descendo)
     (function populateSweetsBg() {
       const container = document.getElementById("sweetsBg");
       if (!container || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      const brigadeiroSVG = `
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="32" cy="34" r="24" fill="#4a281c"/>
-          <circle cx="24" cy="24" r="7" fill="#6a3a28" opacity="0.55"/>
-          <rect x="16" y="18" width="9" height="3.2" rx="1.5" transform="rotate(-25 16 18)" fill="#2b140d"/>
-          <rect x="37" y="19" width="9" height="3.2" rx="1.5" transform="rotate(32 37 19)" fill="#2b140d"/>
-          <rect x="14" y="34" width="9" height="3.2" rx="1.5" transform="rotate(14 14 34)" fill="#2b140d"/>
-          <rect x="40" y="33" width="9" height="3.2" rx="1.5" transform="rotate(-35 40 33)" fill="#2b140d"/>
-          <rect x="25" y="45" width="9" height="3.2" rx="1.5" transform="rotate(20 25 45)" fill="#2b140d"/>
-          <rect x="36" y="44" width="8" height="3.2" rx="1.5" transform="rotate(-18 36 44)" fill="#2b140d"/>
-          <circle cx="25" cy="22" r="2.6" fill="#fff7ed" opacity="0.45"/>
+      const brigadeiroCupSVG = `
+        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 56 L28 84 H68 L76 56 Z" fill="#6a2434" stroke="#4f1825" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M30 56 L35 84 M40 56 L42 84 M48 56 V84 M56 56 L54 84 M66 56 L61 84" stroke="#c99a62" stroke-width="2" opacity="0.75"/>
+          <circle cx="48" cy="44" r="24" fill="#4a281c"/>
+          <circle cx="38" cy="34" r="7" fill="#6d3d2c" opacity="0.5"/>
+          <rect x="29" y="30" width="10" height="3.6" rx="1.8" transform="rotate(-24 29 30)" fill="#241009"/>
+          <rect x="54" y="31" width="10" height="3.6" rx="1.8" transform="rotate(28 54 31)" fill="#241009"/>
+          <rect x="33" y="47" width="10" height="3.6" rx="1.8" transform="rotate(16 33 47)" fill="#241009"/>
+          <rect x="55" y="45" width="10" height="3.6" rx="1.8" transform="rotate(-30 55 45)" fill="#241009"/>
+          <circle cx="39" cy="29" r="3" fill="#fff7ed" opacity="0.55"/>
         </svg>`;
 
-      const beijinhoSVG = `
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="32" cy="36" r="23" fill="#fffaf2" stroke="#ead6bc" stroke-width="2"/>
-          <circle cx="23" cy="26" r="6.5" fill="#ffffff" opacity="0.8"/>
-          <circle cx="32" cy="14" r="4.2" fill="#4a281c"/>
-          <circle cx="20" cy="36" r="2" fill="#d9be9c"/>
-          <circle cx="43" cy="34" r="2.2" fill="#d9be9c"/>
-          <circle cx="31" cy="48" r="2" fill="#d9be9c"/>
-          <circle cx="25" cy="24" r="2.4" fill="#ffffff" opacity="0.9"/>
+      const beijinhoCupSVG = `
+        <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 56 L28 84 H68 L76 56 Z" fill="#f3dfc4" stroke="#c99a62" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M30 56 L35 84 M40 56 L42 84 M48 56 V84 M56 56 L54 84 M66 56 L61 84" stroke="#b3844d" stroke-width="2" opacity="0.65"/>
+          <circle cx="48" cy="44" r="23.5" fill="#fffaf2" stroke="#e4cbb0" stroke-width="2"/>
+          <circle cx="48" cy="18" r="5" fill="#4a281c"/>
+          <circle cx="36" cy="42" r="2.2" fill="#d5b690"/>
+          <circle cx="60" cy="40" r="2.4" fill="#d5b690"/>
+          <circle cx="48" cy="54" r="2.2" fill="#d5b690"/>
+          <circle cx="39" cy="31" r="3" fill="#ffffff" opacity="0.9"/>
         </svg>`;
 
       const pieces = [
-        { type: "brigadeiro", left: "4%",  size: 32, duration: 19, delay: -2,  drift: 28,  opacity: 0.22 },
-        { type: "beijinho",   left: "11%", size: 30, duration: 22, delay: -7,  drift: -24, opacity: 0.24 },
-        { type: "brigadeiro", left: "21%", size: 42, duration: 25, delay: -14, drift: 32,  opacity: 0.16 },
-        { type: "beijinho",   left: "30%", size: 28, duration: 18, delay: -4,  drift: 22,  opacity: 0.20 },
-        { type: "brigadeiro", left: "43%", size: 34, duration: 23, delay: -11, drift: -30, opacity: 0.18 },
-        { type: "beijinho",   left: "56%", size: 40, duration: 26, delay: -16, drift: 26,  opacity: 0.17 },
-        { type: "brigadeiro", left: "68%", size: 30, duration: 17, delay: -6,  drift: -22, opacity: 0.22 },
-        { type: "beijinho",   left: "78%", size: 36, duration: 21, delay: -12, drift: 30,  opacity: 0.21 },
-        { type: "brigadeiro", left: "87%", size: 38, duration: 24, delay: -9,  drift: -28, opacity: 0.19 },
-        { type: "beijinho",   left: "94%", size: 30, duration: 19, delay: -3,  drift: -20, opacity: 0.23 }
+        { type: "brigadeiro", left: "3%",  size: 56, duration: 22, delay: -3,  drift: 24,  opacity: 0.34 },
+        { type: "beijinho",   left: "12%", size: 52, duration: 24, delay: -9,  drift: -22, opacity: 0.34 },
+        { type: "brigadeiro", left: "24%", size: 60, duration: 27, delay: -15, drift: 26,  opacity: 0.28 },
+        { type: "beijinho",   left: "48%", size: 54, duration: 25, delay: -6,  drift: 20,  opacity: 0.27 },
+        { type: "brigadeiro", left: "74%", size: 56, duration: 23, delay: -12, drift: -24, opacity: 0.30 },
+        { type: "beijinho",   left: "85%", size: 52, duration: 26, delay: -4,  drift: 22,  opacity: 0.32 },
+        { type: "brigadeiro", left: "93%", size: 58, duration: 24, delay: -18, drift: -20, opacity: 0.33 }
       ];
 
       pieces.forEach((p) => {
@@ -1151,12 +1024,12 @@
         el.style.setProperty("--delay", `${p.delay}s`);
         el.style.setProperty("--drift", `${p.drift}px`);
         el.style.setProperty("--opacity", p.opacity);
-        el.innerHTML = p.type === "brigadeiro" ? brigadeiroSVG : beijinhoSVG;
+        el.innerHTML = p.type === "brigadeiro" ? brigadeiroCupSVG : beijinhoCupSVG;
         container.appendChild(el);
       });
     })();
 
-    // Progresso de rolagem + parallax suave na foto do Hero
+    // Progresso de rolagem + parallax
     const scrollProgress = document.getElementById("scrollProgress");
     const heroPhoto = document.getElementById("heroPhoto");
     let ticking = false;
@@ -1181,7 +1054,7 @@
     }, { passive: true });
     onScrollUpdate();
 
-    // Fallback automático para fotos em assets/bolos.1 (.jpg, .jpeg, .png, .webp)
+    // Fallback automático de imagens
     document.querySelectorAll("img[data-fallback-src]").forEach((img) => {
       const base = img.dataset.assetBase;
       const exts = base ? [".jpg", ".jpeg", ".png", ".webp"] : [];
@@ -1203,7 +1076,7 @@
       });
     });
 
-    // Animações de entrada ao rolar
+    // Revelação na rolagem
     const revealEls = document.querySelectorAll(".scroll-reveal, .photo-reveal");
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
@@ -1230,7 +1103,7 @@
       a.addEventListener("click", () => mobileMenu.classList.remove("open"));
     });
 
-    // Filtro do cardápio
+    // Filtro
     const filterButtons = document.querySelectorAll(".filter-btn");
     const cards = document.querySelectorAll(".card");
     filterButtons.forEach((btn) => {
@@ -1249,7 +1122,7 @@
       });
     });
 
-    // Modal de pedido WhatsApp
+    // Modal WhatsApp
     const modal = document.getElementById("orderModal");
     const orderSelect = document.getElementById("orderItem");
     const closeModalBtn = document.getElementById("closeModal");
@@ -1259,7 +1132,7 @@
       btn.addEventListener("click", () => {
         const chosen = btn.dataset.item;
         const exists = Array.from(orderSelect.options).some((opt) => opt.value === chosen);
-        orderSelect.value = exists ? chosen : "Encomenda personalizada";
+        orderSelect.value = exists ? chosen : "Geladinhos Gourmet (Carro-Chefe)";
         mobileMenu.classList.remove("open");
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
@@ -1272,9 +1145,7 @@
     }
 
     closeModalBtn.addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
-    });
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
 
     orderForm.addEventListener("submit", (e) => {
       e.preventDefault();
